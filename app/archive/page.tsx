@@ -63,7 +63,7 @@ export default function ArchivePage() {
           <p className="eyebrow">Empty</p>
           <h2 className="mt-3 font-serif text-2xl font-semibold">暂无文章</h2>
           <p className="mt-3 text-sm leading-7 text-ink/62">
-            在 `posts` 目录加入 Markdown 文件后，这里会自动生成归档。
+            归档内容正在重新整理，新的文章发布后会出现在这里。
           </p>
         </section>
       ) : (

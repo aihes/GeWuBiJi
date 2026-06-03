@@ -115,7 +115,7 @@ export default function HomePage() {
             <p className="eyebrow">Empty</p>
             <h3 className="mt-3 font-serif text-2xl font-semibold">暂无文章</h3>
             <p className="mt-3 max-w-xl text-sm leading-7 text-ink/62">
-              在 `posts` 目录加入 Markdown 后，首页会自动生成笔记索引。
+              内容正在重新整理，新的笔记准备好后会出现在这里。
             </p>
           </div>
         ) : (

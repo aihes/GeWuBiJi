@@ -5,6 +5,8 @@ import { getAllPostSlugs, getPostData, formatDate, getRelatedPosts } from '@/lib
 import BackToTop from '@/components/BackToTop'
 import ReadingProgress from '@/components/ReadingProgress'
 
+export const dynamicParams = false
+
 export async function generateStaticParams() {
   const posts = getAllPostSlugs()
   return posts.map((post) => ({
