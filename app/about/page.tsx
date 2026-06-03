@@ -92,18 +92,18 @@ export default function AboutPage() {
 
         <div>
           <p className="max-w-2xl text-base leading-8 text-ink/66">
-            如果你对某篇文章有补充证据、反例或更好的解释，可以直接从下面几个入口找到我。
+            如果你对某篇文章有补充证据、反例或更好的解释，可以直接从下面几个入口找到我。公众号 aihehe0002 也会经常分享 AI 相关内容。
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a href="mailto:aihehe123@gmail.com" className="btn-primary">
-              邮箱联系
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <a href="mailto:aihehe123@gmail.com" className="btn-primary break-all text-xs sm:text-sm">
+              aihehe123@gmail.com
             </a>
             <a href="https://github.com/aihes" target="_blank" rel="noopener noreferrer" className="btn-secondary">
               GitHub
             </a>
-            <a href="https://x.com/eric2000ai" target="_blank" rel="noopener noreferrer" className="btn-secondary">
-              X
-            </a>
+            <span className="btn-secondary cursor-default select-text">
+              公众号 aihehe0002
+            </span>
           </div>
         </div>
       </section>

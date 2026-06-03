@@ -96,12 +96,12 @@ export default function RootLayout({
                 <a className="nav-link" href="https://github.com/aihes" target="_blank" rel="noopener noreferrer">
                   GitHub
                 </a>
-                <a className="nav-link" href="https://x.com/eric2000ai" target="_blank" rel="noopener noreferrer">
-                  X
-                </a>
                 <a className="nav-link" href="mailto:aihehe123@gmail.com">
-                  Email
+                  aihehe123@gmail.com
                 </a>
+                <span className="nav-link cursor-default select-text">
+                  公众号 aihehe0002
+                </span>
               </div>
             </div>
 
