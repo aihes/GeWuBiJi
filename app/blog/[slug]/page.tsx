@@ -103,6 +103,16 @@ export default async function PostPage({
               ))}
             </div>
           )}
+
+          {postData.series && postData.seriesSlug && (
+            <Link href={`/series/${postData.seriesSlug}`} className="mt-7 inline-flex items-center gap-2 rounded-[5px] border border-primary-200 bg-primary-50/70 px-3 py-2 text-sm font-semibold text-primary-800 hover:border-primary-300 hover:bg-primary-100">
+              <span className="font-mono text-xs text-primary-600">
+                {String(postData.seriesOrder ?? '').padStart(2, '0')}
+              </span>
+              {postData.series} 系列
+              <span aria-hidden="true">→</span>
+            </Link>
+          )}
         </header>
 
         <article className="prose-enhanced mt-10">

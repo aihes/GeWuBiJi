@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { remark } from 'remark'
+import gfm from 'remark-gfm'
 import html from 'remark-html'
 
 // 文章目录路径
@@ -14,6 +15,10 @@ export interface PostMetadata {
   date: string
   tags: string[]
   summary: string
+  series?: string
+  seriesSlug?: string
+  seriesOrder?: number
+  seriesSection?: string
 }
 
 // 完整文章数据接口
@@ -49,6 +54,10 @@ export function getSortedPostsData(): PostMetadata[] {
       date: matterResult.data.date || '',
       tags: matterResult.data.tags || [],
       summary: matterResult.data.summary || '',
+      series: matterResult.data.series || undefined,
+      seriesSlug: matterResult.data.seriesSlug || undefined,
+      seriesOrder: matterResult.data.seriesOrder || undefined,
+      seriesSection: matterResult.data.seriesSection || undefined,
     } as PostMetadata
   })
 
@@ -94,6 +103,7 @@ export async function getPostData(slug: string): Promise<PostData> {
 
   // 使用 remark 将 markdown 转换为 HTML
   const processedContent = await remark()
+    .use(gfm)
     .use(html, { sanitize: false })
     .process(matterResult.content)
   
@@ -106,6 +116,10 @@ export async function getPostData(slug: string): Promise<PostData> {
     date: matterResult.data.date || '',
     tags: matterResult.data.tags || [],
     summary: matterResult.data.summary || '',
+    series: matterResult.data.series || undefined,
+    seriesSlug: matterResult.data.seriesSlug || undefined,
+    seriesOrder: matterResult.data.seriesOrder || undefined,
+    seriesSection: matterResult.data.seriesSection || undefined,
     contentHtml,
   } as PostData
 }
@@ -152,4 +166,39 @@ export function getRelatedPosts(currentSlug: string, currentTags: string[], limi
     })
     .slice(0, limit)
     .map(({ score, ...post }) => post) // 移除 score 字段
+}
+
+// 获取指定系列文章，按系列顺序排序
+export function getSeriesPosts(seriesSlug: string): PostMetadata[] {
+  return getSortedPostsData()
+    .filter(post => post.seriesSlug === seriesSlug)
+    .sort((a, b) => {
+      const aOrder = a.seriesOrder ?? Number.MAX_SAFE_INTEGER
+      const bOrder = b.seriesOrder ?? Number.MAX_SAFE_INTEGER
+
+      if (aOrder !== bOrder) {
+        return aOrder - bOrder
+      }
+
+      return a.date < b.date ? 1 : -1
+    })
+}
+
+// 获取指定系列文章分组，用于目录页
+export function getSeriesGroups(seriesSlug: string): { section: string; posts: PostMetadata[] }[] {
+  const posts = getSeriesPosts(seriesSlug)
+  const groups: { section: string; posts: PostMetadata[] }[] = []
+
+  posts.forEach((post) => {
+    const section = post.seriesSection || '未分组'
+    const existingGroup = groups.find(group => group.section === section)
+
+    if (existingGroup) {
+      existingGroup.posts.push(post)
+    } else {
+      groups.push({ section, posts: [post] })
+    }
+  })
+
+  return groups
 }

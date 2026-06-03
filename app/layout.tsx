@@ -42,6 +42,7 @@ export const metadata: Metadata = {
 
 const navItems = [
   { href: '/', label: '首页' },
+  { href: '/series/claude', label: 'Claude' },
   { href: '/archive', label: '归档' },
   { href: '/about', label: '关于' },
 ]
