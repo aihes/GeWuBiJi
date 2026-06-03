@@ -1,176 +1,188 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* 导入 Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap');
-
-/* 基础样式重置 */
 @layer base {
+  :root {
+    --paper: #f3f7f5;
+    --linen: #fbfdfb;
+    --ink: #182420;
+    --muted: #5f6f68;
+    --rule: rgba(24, 36, 32, 0.12);
+  }
+
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply font-sans text-gray-900 bg-white antialiased;
+    @apply min-h-screen overflow-x-hidden bg-paper text-ink antialiased;
+    font-family: 'IBM Plex Sans', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
     font-feature-settings: 'rlig' 1, 'calt' 1;
   }
-  
-  /* 优化中文字体渲染 */
-  .font-serif {
-    font-family: 'Crimson Text', 'Noto Serif SC', 'Source Han Serif SC', serif;
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(24, 36, 32, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(33, 111, 103, 0.035) 1px, transparent 1px);
+    background-size: 28px 28px, 28px 28px;
   }
-  
-  /* 标题样式 */
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-semibold text-gray-900;
-    letter-spacing: -0.025em;
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-serif text-ink;
+    letter-spacing: 0;
   }
-  
-  /* 链接样式 */
+
   a {
-    @apply text-primary-600 hover:text-primary-700 transition-colors duration-200;
+    @apply transition-colors duration-200;
   }
-  
-  /* 选择文本样式 */
+
   ::selection {
-    @apply bg-primary-100 text-primary-900;
+    @apply bg-primary-100 text-primary-950;
   }
 }
 
-/* 组件样式 */
 @layer components {
-  /* 文章卡片样式 */
-  .article-card {
-    @apply bg-white border border-gray-200 rounded-lg p-6 hover:shadow-lg transition-all duration-300 hover:border-primary-200;
-  }
-
-  .article-card h3 {
-    @apply text-gray-900;
-  }
-
-  .article-card p {
-    @apply text-gray-600;
-  }
-
-  .article-card time {
-    @apply text-gray-500;
-  }
-  
-  /* 导航样式 */
-  .nav-link {
-    @apply text-gray-600 hover:text-gray-900 font-medium transition-colors duration-200;
-  }
-  
-  /* 按钮样式 */
-  .btn-primary {
-    @apply bg-primary-600 text-white px-4 py-2 rounded-md hover:bg-primary-700 transition-colors duration-200 font-medium;
-  }
-  
-  /* 标签样式 */
-  .tag {
-    @apply inline-block bg-gray-100 text-gray-700 text-sm px-3 py-1 rounded-full hover:bg-primary-100 hover:text-primary-700 transition-colors duration-200;
-  }
-}
-
-/* 工具类 */
-@layer utilities {
-  /* 渐变文本 - 凝夜紫主题 */
-  .gradient-text {
-    @apply bg-gradient-to-r from-primary-500 to-primary-700 bg-clip-text text-transparent;
-  }
-
-  /* 凝夜紫主题渐变背景 */
-  .gradient-bg-purple {
-    background: linear-gradient(135deg, #4c1d95 0%, #7c3aed 50%, #a855f7 100%);
-  }
-
-  /* 按钮悬停效果 */
-  .btn-primary-hover {
-    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary-500/25;
-  }
-  
-  /* 容器最大宽度 */
   .container-prose {
-    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
   }
-  
-  /* 文章内容样式增强 */
+
+  .reading-container {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .brand-mark {
+    @apply flex h-9 w-9 items-center justify-center rounded-[6px] border border-ink/15 bg-linen text-sm font-semibold text-primary-700 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)];
+  }
+
+  .nav-link {
+    @apply rounded-[4px] px-1.5 py-1 text-xs font-medium text-ink/70 hover:bg-ink/5 hover:text-ink sm:px-2 sm:text-sm;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs font-semibold uppercase text-moss;
+    letter-spacing: 0;
+  }
+
+  .surface-panel {
+    @apply rounded-[8px] border border-ink/10 bg-linen/82 shadow-[0_24px_70px_-50px_rgba(24,36,32,0.35)] backdrop-blur;
+  }
+
+  .article-card {
+    @apply relative border-t border-ink/10 py-6 transition-colors duration-300 hover:border-primary-400;
+  }
+
+  .tag {
+    @apply inline-flex rounded-[3px] border border-ink/10 bg-ink/[0.035] px-2 py-1 font-mono text-xs font-medium text-ink/68 transition-colors duration-200 hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700;
+  }
+
+  .arrow-link {
+    @apply inline-flex items-center gap-2 rounded-[4px] text-sm font-semibold text-primary-700 transition-all duration-200 hover:text-primary-800 active:translate-y-px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-[6px] bg-primary-800 px-4 py-2 text-sm font-semibold text-linen transition-all duration-200 hover:bg-primary-900 active:translate-y-px;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-[6px] border border-ink/15 bg-linen/70 px-4 py-2 text-sm font-semibold text-ink transition-all duration-200 hover:border-primary-300 hover:text-primary-700 active:translate-y-px;
+  }
+
+  .field-note {
+    @apply min-w-0 rounded-[6px] border border-ink/10 bg-paper/80 p-4 shadow-[0_12px_35px_-28px_rgba(24,36,32,0.7)];
+  }
+
   .prose-enhanced {
-    @apply prose prose-lg lg:prose-xl prose-gray max-w-none;
+    @apply prose prose-lg prose-neutral max-w-none;
   }
-  
+
   .prose-enhanced h1,
   .prose-enhanced h2,
   .prose-enhanced h3 {
-    @apply font-serif;
+    @apply font-serif text-ink;
+    letter-spacing: 0;
   }
-  
+
+  .prose-enhanced p,
+  .prose-enhanced li {
+    @apply text-ink/78;
+  }
+
+  .prose-enhanced a {
+    @apply text-primary-700 decoration-primary-300 underline-offset-4 hover:text-primary-800;
+  }
+
   .prose-enhanced blockquote {
-    @apply border-l-4 border-primary-500 bg-primary-50 py-2 px-4 my-6 rounded-r-md;
+    @apply rounded-r-[6px] border-l-4 border-primary-500 bg-primary-50/70 px-5 py-3 text-ink/75;
   }
-  
+
   .prose-enhanced code {
-    @apply bg-gray-800 text-gray-200 px-2 py-1 rounded text-sm font-mono border border-gray-600;
+    @apply rounded-[4px] border border-ink/10 bg-ink text-linen px-1.5 py-0.5 font-mono text-sm;
   }
 
   .prose-enhanced pre {
-    @apply bg-slate-900 text-slate-100 p-6 rounded-xl overflow-x-auto border border-slate-700 shadow-lg;
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    @apply overflow-x-auto rounded-[8px] border border-ink/10 bg-[#13211e] p-5 text-linen shadow-[0_18px_45px_-38px_rgba(24,36,32,0.85)];
   }
 
   .prose-enhanced pre code {
-    @apply bg-transparent text-inherit p-0 border-none;
-  }
-
-  /* 修复行内代码样式 */
-  .prose-enhanced :not(pre) > code {
-    @apply bg-gray-800 text-gray-200 border border-gray-600;
+    @apply border-0 bg-transparent p-0 text-inherit;
   }
 }
 
-/* 响应式设计 */
+@layer utilities {
+  .font-serif {
+    font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  }
+
+  .ink-rule {
+    background-image: linear-gradient(90deg, transparent, rgba(33, 111, 103, 0.2), transparent);
+  }
+
+  .fade-in-up {
+    animation: fade-in-up 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .slow-drift {
+    animation: slow-drift 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slow-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(-1deg);
+  }
+
+  to {
+    transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+}
+
 @media (max-width: 640px) {
   .prose-enhanced {
     @apply prose-base;
-  }
-}
-
-/* 深色模式支持 */
-@media (prefers-color-scheme: dark) {
-  body {
-    @apply bg-gray-900 text-gray-100;
-  }
-
-  .article-card {
-    @apply bg-gray-800 border-gray-700 hover:border-primary-500;
-  }
-
-  .article-card h3 {
-    @apply text-gray-100;
-  }
-
-  .article-card p {
-    @apply text-gray-300;
-  }
-
-  .article-card time {
-    @apply text-gray-400;
-  }
-
-  .tag {
-    @apply bg-gray-700 text-gray-300 hover:bg-primary-800 hover:text-primary-100;
-  }
-
-  .prose-enhanced {
-    @apply prose-invert;
-  }
-
-  .prose-enhanced blockquote {
-    @apply bg-primary-900 border-primary-400;
-  }
-
-  .prose-enhanced code {
-    @apply bg-gray-800 text-gray-200;
   }
 }

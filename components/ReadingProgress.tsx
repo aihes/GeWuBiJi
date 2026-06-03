@@ -9,18 +9,19 @@ export default function ReadingProgress() {
     const updateProgress = () => {
       const scrollTop = window.pageYOffset
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
-      const scrollPercent = (scrollTop / docHeight) * 100
+      const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0
       setProgress(scrollPercent)
     }
 
-    window.addEventListener('scroll', updateProgress)
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
     return () => window.removeEventListener('scroll', updateProgress)
   }, [])
 
   return (
-    <div className="fixed top-0 left-0 w-full h-1 bg-gray-200 z-50">
-      <div 
-        className="h-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-150 ease-out"
+    <div className="fixed left-0 top-0 z-50 h-1 w-full bg-ink/8">
+      <div
+        className="h-full bg-primary-600 transition-all duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>
