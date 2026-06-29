@@ -19,7 +19,10 @@ export default function HomePage() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/series/claude" className="btn-primary">
+            <Link href="/claude-code" className="btn-primary">
+              Claude Code 专题
+            </Link>
+            <Link href="/series/claude" className="btn-secondary">
               Claude 系列
             </Link>
             <Link href="/archive" className="btn-secondary">

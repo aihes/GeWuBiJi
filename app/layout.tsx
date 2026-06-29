@@ -14,6 +14,10 @@ export const metadata: Metadata = {
   creator: 'AI贺贺',
   publisher: 'AI贺贺',
   metadataBase: new URL('https://www.aihe.space'),
+  icons: {
+    icon: '/icon.svg',
+    shortcut: '/icon.svg',
+  },
   openGraph: {
     type: 'website',
     locale: 'zh_CN',
@@ -42,6 +46,7 @@ export const metadata: Metadata = {
 
 const navItems = [
   { href: '/', label: '首页' },
+  { href: '/claude-code', label: '专题' },
   { href: '/series/claude', label: 'Claude' },
   { href: '/archive', label: '归档' },
   { href: '/about', label: '关于' },

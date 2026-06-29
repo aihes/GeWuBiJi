@@ -1,0 +1,30 @@
+{
+  "generatedAt": "2026-06-28T14:35:39.642Z",
+  "pack": "claude-code-research-pack.zip",
+  "contents": [
+    "README.md",
+    "source-index.csv",
+    "source-index.json",
+    "timeline.json",
+    "claims.json",
+    "graph.json",
+    "source-links.md",
+    "reading-paths.md",
+    "LICENSE-NOTES.md"
+  ],
+  "counts": {
+    "sources": 21,
+    "timeline": 20,
+    "claims": 12,
+    "graphNodes": 61,
+    "graphEdges": 73
+  },
+  "excludes": [
+    "full interview audio",
+    "full transcripts",
+    "full copyrighted articles",
+    "paid or login-restricted materials"
+  ],
+  "sizeBytes": 20773,
+  "sizeKb": 20
+}

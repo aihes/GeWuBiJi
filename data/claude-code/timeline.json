@@ -1,0 +1,162 @@
+[
+  {
+    "id": "t-2024-06-sonnet-35",
+    "date": "2024-06-20",
+    "group": "model",
+    "title": "Claude 3.5 Sonnet 发布",
+    "summary": "Claude 3.5 Sonnet 的 coding 能力成为 Claude Code 之前的重要模型基础。",
+    "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+  },
+  {
+    "id": "t-2024-10-computer-use",
+    "date": "2024-10-22",
+    "group": "agent",
+    "title": "Computer use 进入 Anthropic 产品线",
+    "summary": "Anthropic 明确走向让模型使用电脑和工具，而不只是生成文本。",
+    "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+  },
+  {
+    "id": "t-2024-12-effective-agents",
+    "date": "2024-12-19",
+    "group": "agent",
+    "title": "Building effective agents",
+    "summary": "Anthropic 给出 workflow、agent、tools、human-in-the-loop 的基础框架。",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents"
+  },
+  {
+    "id": "t-2025-02-research-preview",
+    "date": "2025-02-24",
+    "group": "release",
+    "title": "Claude Code research preview",
+    "summary": "Claude Code 随 Claude 3.7 Sonnet 对外发布，能读代码、编辑文件、运行测试并提交代码。",
+    "url": "https://www.anthropic.com/news/claude-3-7-sonnet"
+  },
+  {
+    "id": "t-2025-04-best-practices",
+    "date": "2025-04-18",
+    "group": "practice",
+    "title": "Claude Code best practices",
+    "summary": "官方把探索、计划、实现、验证、CLAUDE.md、MCP、hooks、subagents 等实践系统化。",
+    "url": "https://code.claude.com/docs/en/best-practices"
+  },
+  {
+    "id": "t-2025-05-ga",
+    "date": "2025-05-22",
+    "group": "release",
+    "title": "Claude Code general availability",
+    "summary": "Claude 4 发布时 Claude Code 进入 GA，扩展到 GitHub Actions、VS Code 与 JetBrains。",
+    "url": "https://www.anthropic.com/news/claude-4"
+  },
+  {
+    "id": "t-2025-07-teams-use",
+    "date": "2025-07-24",
+    "group": "practice",
+    "title": "How Anthropic teams use Claude Code",
+    "summary": "官方公开 Anthropic 内部跨职能团队使用 Claude Code 的真实案例。",
+    "url": "https://www.anthropic.com/news/how-anthropic-teams-use-claude-code"
+  },
+  {
+    "id": "t-2025-09-autonomous",
+    "date": "2025-09-29",
+    "group": "release",
+    "title": "Claude Code 走向更自治",
+    "summary": "VS Code extension、terminal v2、checkpoints、Agent SDK 等能力集中发布。",
+    "url": "https://www.anthropic.com/news/enabling-claude-code-to-work-more-autonomously"
+  },
+  {
+    "id": "t-2025-09-agent-sdk",
+    "date": "2025-09-29",
+    "group": "sdk",
+    "title": "Claude Agent SDK",
+    "summary": "Claude Code 的 harness 被抽象成 SDK，用于构建自己的 agent。",
+    "url": "https://www.anthropic.com/engineering/building-agents-with-the-claude-agent-sdk"
+  },
+  {
+    "id": "t-2025-09-context-engineering",
+    "date": "2025-09-29",
+    "group": "agent",
+    "title": "Effective context engineering",
+    "summary": "Anthropic 系统解释 agent 长任务里的上下文压缩、文件保留和上下文管理。",
+    "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+  },
+  {
+    "id": "t-2025-10-sandboxing",
+    "date": "2025-10-20",
+    "group": "security",
+    "title": "Beyond permission prompts",
+    "summary": "Claude Code 通过 sandboxing 和隔离机制降低权限提示和操作风险。",
+    "url": "https://www.anthropic.com/engineering/claude-code-sandboxing"
+  },
+  {
+    "id": "t-2025-11-tool-use",
+    "date": "2025-11-24",
+    "group": "agent",
+    "title": "Advanced tool use",
+    "summary": "动态工具发现、学习和执行成为 Claude Code 后续工具生态的重要背景。",
+    "url": "https://www.anthropic.com/engineering/advanced-tool-use"
+  },
+  {
+    "id": "t-2026-03-auto-mode",
+    "date": "2026-03-25",
+    "group": "release",
+    "title": "Auto mode for Claude Code",
+    "summary": "Auto mode 与 permission classifier 推动 Claude Code 从确认式工具走向更长任务执行。",
+    "url": "https://www.anthropic.com/engineering/claude-code-auto-mode"
+  },
+  {
+    "id": "t-2026-04-seeing-like-agent",
+    "date": "2026-04-10",
+    "group": "design",
+    "title": "Seeing like an agent",
+    "summary": "Thariq Shihipar 用工具设计和 progressive disclosure 解释 Claude Code 的 agent 视角。",
+    "url": "https://claude.com/blog/seeing-like-an-agent"
+  },
+  {
+    "id": "t-2026-04-desktop-redesign",
+    "date": "2026-04-14",
+    "group": "release",
+    "title": "Claude Code desktop redesign",
+    "summary": "Claude Code Desktop 面向并行 sessions、terminal、editor、diff、preview 重新设计。",
+    "url": "https://claude.com/blog/claude-code-desktop-redesign"
+  },
+  {
+    "id": "t-2026-05-dynamic-workflows",
+    "date": "2026-05-28",
+    "group": "workflow",
+    "title": "Dynamic workflows",
+    "summary": "Opus 4.8 与 Claude Code dynamic workflows 支持大量并行 subagents。",
+    "url": "https://www.anthropic.com/news/claude-opus-4-8"
+  },
+  {
+    "id": "t-2026-06-ai-native-org",
+    "date": "2026-06-03",
+    "group": "org",
+    "title": "Running an AI-native engineering org",
+    "summary": "Fiona Fung 讨论 agentic coding 成为组织默认之后，瓶颈如何转向验证、审查、安全与协作。",
+    "url": "https://claude.com/blog/running-an-ai-native-engineering-org"
+  },
+  {
+    "id": "t-2026-06-skills",
+    "date": "2026-06-03",
+    "group": "practice",
+    "title": "Lessons from building Claude Code: Skills",
+    "summary": "Anthropic 公开内部数百个 skills 的分类和经验。",
+    "url": "https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills"
+  },
+  {
+    "id": "t-2026-06-steering",
+    "date": "2026-06-18",
+    "group": "practice",
+    "title": "Steering Claude Code",
+    "summary": "官方比较 CLAUDE.md、rules、skills、subagents、hooks、output styles 与 system prompt 的取舍。",
+    "url": "https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more"
+  },
+  {
+    "id": "t-2026-06-human-agent-teams",
+    "date": "2026-06-24",
+    "group": "org",
+    "title": "Building effective human-agent teams",
+    "summary": "Claude Code 从 single-player agent 延伸到多人类、多 agent 的 team workspace。",
+    "url": "https://claude.com/blog/building-effective-human-agent-teams"
+  }
+]

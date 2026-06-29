@@ -174,6 +174,138 @@
   .slow-drift {
     animation: slow-drift 8s ease-in-out infinite alternate;
   }
+
+  .claude-code-page {
+    color-scheme: dark;
+  }
+
+  /* Claude Code 专题站紫色调 token —— 与 DESIGN.md 同源，单一色彩来源 */
+  .cc-site {
+    color-scheme: dark;
+    --cc-bg: #131019;
+    --cc-surface: #1b1626;
+    --cc-surface-raised: #241d33;
+    --cc-primary: #a78bfa;
+    --cc-primary-hover: #c4b5fd;
+    --cc-secondary: #8bd0c4;
+    --cc-tertiary: #f2c078;
+    --cc-danger: #e0715f;
+    --cc-text: #fbfff9;
+    --cc-muted: #d8d4e8;
+    --cc-faint: #9a93ae;
+    --cc-rule: #322a42;
+  }
+
+  .cc-site ::selection {
+    background: rgba(167, 139, 250, 0.32);
+    color: var(--cc-text);
+  }
+
+  .cc-glow {
+    background:
+      radial-gradient(circle at 15% 18%, rgba(167, 139, 250, 0.16), transparent 32%),
+      radial-gradient(circle at 82% 12%, rgba(139, 208, 196, 0.12), transparent 34%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 38%);
+  }
+
+  /* 深度长文暗色 prose（紫色调，配合 .cc-site） */
+  .cc-essay {
+    font-size: 17px;
+    line-height: 1.85;
+    color: var(--cc-muted);
+  }
+  .cc-essay > * + * { margin-top: 1.15em; }
+  .cc-essay h2 {
+    font-family: 'Noto Serif SC', serif;
+    color: var(--cc-text);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.25;
+    margin-top: 2.6em;
+    margin-bottom: 0.4em;
+    padding-top: 1.4em;
+    border-top: 1px solid var(--cc-rule);
+  }
+  .cc-essay h2:first-child { border-top: 0; padding-top: 0; margin-top: 0; }
+  .cc-essay h3 {
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: var(--cc-text);
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-top: 2em;
+  }
+  .cc-essay strong { color: var(--cc-text); font-weight: 600; }
+  .cc-essay a { color: var(--cc-primary); text-decoration: underline; text-underline-offset: 3px; }
+  .cc-essay a:hover { color: var(--cc-primary-hover); }
+  .cc-essay blockquote {
+    border-left: 3px solid var(--cc-primary);
+    background: rgba(167, 139, 250, 0.06);
+    padding: 0.2em 1.1em;
+    margin: 1.4em 0;
+    border-radius: 0 6px 6px 0;
+    color: var(--cc-muted);
+  }
+  .cc-essay blockquote p { margin: 0.6em 0; }
+  .cc-essay hr { border: 0; border-top: 1px solid var(--cc-rule); margin: 2.4em 0; }
+  .cc-essay code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85em;
+    background: var(--cc-surface-raised);
+    color: var(--cc-text);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    border: 1px solid var(--cc-rule);
+  }
+  .cc-essay ul, .cc-essay ol { padding-left: 1.4em; }
+  .cc-essay li { margin-top: 0.4em; }
+  .cc-essay li::marker { color: var(--cc-primary); }
+  .cc-essay table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 1.4em 0;
+    display: block;
+    overflow-x: auto;
+  }
+  .cc-essay th, .cc-essay td {
+    border: 1px solid var(--cc-rule);
+    padding: 0.55em 0.7em;
+    text-align: left;
+    vertical-align: top;
+  }
+  .cc-essay th { background: var(--cc-surface); color: var(--cc-text); font-weight: 600; }
+  .cc-essay td { color: var(--cc-muted); }
+
+  /* 证据等级徽章（由 [A]/[B]/[C] 转换而来） */
+  .ev {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.4em;
+    height: 1.4em;
+    margin: 0 0.15em;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7em;
+    font-weight: 700;
+    border-radius: 4px;
+    vertical-align: baseline;
+    line-height: 1;
+  }
+  .ev-a { background: var(--cc-primary); color: var(--cc-bg); }
+  .ev-b { background: var(--cc-tertiary); color: var(--cc-bg); }
+  .ev-c { background: var(--cc-danger); color: var(--cc-bg); }
+
+  .claude-map-canvas {
+    display: block;
+    height: 100% !important;
+    touch-action: none;
+    width: 100% !important;
+  }
+
+  .claude-code-page ::selection {
+    background: rgba(217, 249, 157, 0.3);
+    color: #fbfff9;
+  }
 }
 
 @keyframes fade-in-up {
@@ -195,6 +327,30 @@
 
   to {
     transform: translate3d(0, -8px, 0) rotate(1deg);
+  }
+}
+
+@keyframes claude-map-load {
+  0% {
+    transform: translateX(-105%);
+  }
+
+  50% {
+    transform: translateX(20%);
+  }
+
+  100% {
+    transform: translateX(105%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slow-drift,
+  .fade-in-up,
+  .claude-code-page * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
 
