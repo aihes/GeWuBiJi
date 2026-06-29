@@ -29,7 +29,7 @@ const SOURCE_KINDS = new Set([
   'critique',
   'changelog',
 ])
-const KINDS_NEED_PEOPLE = new Set(['interview', 'talk', 'blog'])
+const KINDS_NEED_PEOPLE = new Set(['interview', 'talk'])
 const CLAIM_LEVELS = new Set(['A', 'B', 'C'])
 
 function requireField(item, field, label) {

@@ -24,7 +24,7 @@ evidenceNote: "本文所有引文均来自公开访谈逐字稿与官方材料�
 
 > "There was a day last week I did like 150 PRs in a day. That was like that was a record." —— 同上 `[A]`
 
-这不是demo词，是日常。Pragmatic Engineer 的访谈给出了更宏观的数字：Claude Code 平均写出了 Anthropic 内部约 80% 的代码 `[A]`。
+这不是demo词，是日常。Pragmatic Engineer 的访谈给出了更宏观的数字：Claude Code 平均写出了 Anthropic 内部约 80% 的代码 `[A]`。而把镜头拉到模型能力的客观基准上，趋势同样清晰：在 SWE-bench Verified（真实 GitHub issue 自动修复基准）上，Claude 系列从 3.5 Sonnet 的约 49%，一路走到 Sonnet 4 的 72.7%、Opus 4 的 72.5%、4.5 Opus 的 76.8%`[^swebench]`。正是在这条能力曲线之上，"100% 由 agent 写"才从口号变成了可能。
 
 如果你是一个正在学编程的学生，或者一个刚带团队的工程经理，这句话的冲击是结构性的。它不是在说"有个工具能帮你写得快一点"，而是在说：**写代码这件事，正在从一个手艺，变成一种调用**。
 
@@ -262,15 +262,67 @@ Fiona Fung（Anthropic 工程组织负责人）在 Lenny 播客里给出的，�
 
 > "Usually every night I have like a few thousand that are doing kind of deeper work." —— 同上 `[A]`
 
+在 Big Technology 访谈里他给出了更具体的规模——白天五个并行，夜里成百上千：
+
+> "Nowadays I run maybe five at a time. And then every night I run like hundreds of Claudes at a time all in parallel." —— Boris，Big Technology `[A]`
+
+> "Hundreds, sometimes thousands. And this is something that I just wouldn't have imagined a year ago." —— 同上 `[A]`
+
+这种规模的背后是惊人的 token 消耗和产出。在 Scale AI 炉边对话里，Boris 自曝：
+
+> "Since March, I used 8 billion tokens. 1.7 thousand PRs. Added 400,000 lines, deleted 250,000 lines." —— Boris，Scale AI `[A]`
+
+> "100% of my code has been written by Claude Code since Opus 4.5." —— 同上 `[A]`
+
+而把这个趋势放到整个组织看，数字更直观——Boris 在 Big Technology 里给出了 Anthropic 自己的基线：
+
+> "The amount of code written per engineer at Anthropic has grown something like 250% since we introduced Claude Code, while keeping code quality and reliability stable." —— Boris，Big Technology `[A]`
+
+> "What happened with Claude is now many companies are reporting gains on the order of hundreds of percentage points." —— 同上 `[A]`
+
 他甚至用 Claude Code 的 `/loop` 功能，让 cron 定时跑一些自治任务——比如盯着他的 PR、修 CI、自动 rebase、处理 flaky test `[A]`。
 
-这已经不是"一个人用工具"，而是"**一个人指挥一支多 agent 团队**"。而这恰恰是 Claude Code 2026 年 6 月那篇官方博客《Building effective human-agent teams》的方向——从 single-player agent，延伸到多人类、多 agent 的 team workspace `[A]`。
+这已经不是"一个人用工具"，而是"**一个人指挥一支多 agent 团队**"。而这恰恰是 Claude Code 2026 年 6 月那篇官方博客《Building effective human-agent teams》的方向——从 single-player agent，延伸到多人类、多 agent 的 team workspace`[^human-agent-teams]`。Boris 对组织如何采用这套工具的建议，也指向同一个结论——**把 token 当成全公司的资源，而不只是工程师的**：
+
+> "The most successful companies give everyone tokens, not just engineers, but also product managers, designers, data scientists." —— Boris，Scale AI `[A]`
+
+> "Often the most innovative ideas come from an accountant somewhere in the corner of the org, or a marketing person the CEO has never heard of." —— 同上 `[A]`
+
+但 Boris 也清醒地指出，放大杠杆并不等于不再需要人——恰恰相反，好的人变得更稀缺：
+
+> "Even if the leverage per person goes up, you still just can't hire enough good people, because the demand is so insane and there's so much more to build." —— Boris，Big Technology `[A]`
 
 但 Fiona 也指出了这种转变的代价，一个很少被讨论的维度——**孤独**：
 
 > "It can start being a lonely experience cuz we all started just working with our agent so much." —— Fiona Fung，Lenny's Podcast `[A]`
 
 `[C]` **本文判断**：Claude Code 的终局叙事，不是"取代工程师"，而是把工程师从"执行者"重构为"agent 工作系统的设计者与指挥者"。这个迁移的真正难题不在技术，而在组织——怎么重新定义 code review、怎么设定 agent 可自治的边界、怎么让人在 agent 军队里仍然保持协作感和责任感。这是本文分析，但被 Boris 的多 agent 日常 + Fiona 的组织观察双重支撑。
+
+---
+
+## 第七章 · 竞品格局：谁在定义 agent 的工作场
+
+读到这里，一个自然的问题是：那 Cursor、Codex、Aider、Devin 呢？Claude Code 凭什么不是又一个被替代的工具？
+
+本文不做等深度的竞品拆解（那需要它们各自的一手材料）`[^competitors-note]`，但有一个判断必须给出来，因为它决定了你怎么看这个赛道：**Claude Code、Cursor、Codex 的竞争，不是"谁补全更好"，而是谁在定义 agent 长期、可控、可验证地住在哪个工作场**。补全体验是短期变量；工作场是长期变量。
+
+把这五个产品放到同一张坐标系里，差异就清楚了：
+
+| 产品 | 形态 | 核心策略 | agent 自治度 | 定位 |
+|---|---|---|---|---|
+| **Claude Code** | Terminal + Desktop + SDK | 给 agent 一台 computer，把本地工程系统变成可执行环境 | 中高（Plan Mode + sandbox + auto mode） | terminal-native harness，agent 的工作台 |
+| **Cursor** | AI-native IDE / workspace | 把编辑器重塑成 agent workspace，开发从 IDE 内部发生 | 中（rules + cloud agents + 团队流） | IDE-native workspace |
+| **Codex** | ChatGPT + CLI + cloud + app | 统一账号 + 云沙箱，把 coding agent 带到更多知识工作场景 | 高（并行 cloud tasks + PR review） | cloud/CLI/app 统一工作场 |
+| **Aider** | Terminal（开源） | git-native pair programming，git commit 为协作单元 | 中（人在回路，git 为锚） | git-native 结对编程 |
+| **Devin** | Autonomous agent（Cognition） | 更接近 autonomous software worker，端到端完成任务 | 高（偏全自治） | autonomous software worker |
+
+几个值得注意的分叉：
+
+- **形态之争**：Claude Code 和 Aider 选了 terminal，Cursor 选了 IDE，Codex 选了云 + 多端。terminal 的优势是能力边界（能碰到真实工程系统，见第一章）；IDE 的优势是编辑体验；云的优势是并行与分发。这不是谁对谁错，而是不同的"工作场"假设。
+- **Aider 是血缘**：terminal-first 的 coding agent 并非 Claude Code 首创——开源的 Aider（2023，Paul Gauthier）很早就用 git 作为协作锚、在终端里结对编程。Boris 多次把 Aider 当作参照物`[^aider]`。Claude Code 的差异化不在"终端"，而在它围绕终端搭起的整套 harness（context、Plan Mode、subagents、sandbox）。
+- **自治度的光谱**：从 Aider（人在回路）到 Devin（偏全自治），Claude Code 选择了一个中间位置——足够自治以做长任务，但有 Plan Mode、permission classifier、audit 把人留在关键决策点上（见第五章）。这个"中间位置"恰恰是它能在可控性和能力之间取得平衡的原因。
+
+`[C]` **本文判断**：这场竞争的终局，不取决于谁的补全更顺，而取决于谁定义的环境能让 agent 长期、可控、可验证地住进去。Claude Code 押注的是 terminal-native harness + 证据化验证 + human-agent team；Cursor 押注 IDE workspace；Codex 押注云与分发。谁的工作场假设更接近未来工程师和 agent 共事的真实形态，谁就拿到更长的牌。这是本文分析，承认其视角边界（见尾声）。
 
 ---
 
@@ -316,7 +368,10 @@ Boris 在 YC 访谈里说过一句很适合收尾的话，关于他做产品的�
 
 [^karpathy-vibe]: Andrej Karpathy 推文，2025-02-02，"vibe coding" 定义，https://x.com/karpathy/status/1886192184808149383 ，accessed 2026-06-29。
 [^clue-case]: Anthropic 官方博客，How Anthropic's cybersecurity team built a threat detection platform with Claude Code，https://claude.com/blog/how-anthropic-uses-claude-cybersecurity ，accessed 2026-06-29。数据（12,000 次查询 / 27,000 次工具调用 / 1,870 小时 / 误报 33%→7%）来自该案例。
+[^swebench]: SWE-bench Verified 公开排行榜，https://www.swebench.com/ ，accessed 2026-06-29。分数：Claude 3.5 Sonnet ≈49%、Sonnet 4 72.7%、Opus 4 72.5%、4.5 Opus 76.8%。
+[^human-agent-teams]: Anthropic/Claude 官方博客，Building effective human-agent teams，2026-06-24，https://claude.com/blog/building-effective-human-agent-teams ，accessed 2026-06-29。
 [^competitors-note]: 竞品一手资料可见各官方渠道：Cursor（cursor.com/blog）、OpenAI Codex、Aider（aider.chat）、Devin（Cognition）。本文不做等深度展开。
+[^aider]: Aider 官网，https://aider.chat/ ，accessed 2026-06-29。terminal-first 开源 AI 结对编程工具，2023 年由 Paul Gauthier 发起。
 
 ---
 
