@@ -259,6 +259,35 @@
   .cc-essay ul, .cc-essay ol { padding-left: 1.4em; }
   .cc-essay li { margin-top: 0.4em; }
   .cc-essay li::marker { color: var(--cc-primary); }
+
+  /* 脚注（remark-gfm 渲染） */
+  .cc-essay sup a[data-footnote-ref] {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7em;
+    font-weight: 700;
+    color: var(--cc-primary);
+    background: rgba(167, 139, 250, 0.12);
+    border-radius: 3px;
+    padding: 0.05em 0.35em;
+    margin: 0 0.1em;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .cc-essay sup a[data-footnote-ref]:hover { background: rgba(167, 139, 250, 0.28); }
+  .cc-essay section.footnotes {
+    margin-top: 3em;
+    padding-top: 1.6em;
+    border-top: 1px solid var(--cc-rule);
+    font-size: 0.82rem;
+    line-height: 1.7;
+    color: var(--cc-faint);
+  }
+  .cc-essay section.footnotes h2 { font-size: 0.8rem; font-family: 'JetBrains Mono', monospace; color: var(--cc-faint); margin: 0 0 0.8em; text-transform: uppercase; letter-spacing: 0.08em; border: 0; padding: 0; }
+  .cc-essay section.footnotes ol { padding-left: 1.2em; }
+  .cc-essay section.footnotes li { margin-top: 0.5em; color: var(--cc-muted); }
+  .cc-essay section.footnotes li::marker { color: var(--cc-primary); font-family: 'JetBrains Mono', monospace; }
+  .cc-essay section.footnotes a { color: var(--cc-primary); }
+  .cc-essay a[data-footnote-backref] { text-decoration: none; }
   .cc-essay table {
     width: 100%;
     border-collapse: collapse;

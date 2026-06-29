@@ -1,6 +1,7 @@
 [
   {
     "id": "claim-terminal-first",
+    "level": "A",
     "title": "Claude Code 的第一性原理不是 IDE，而是 terminal-native agent harness。",
     "summary": "它选择终端，是为了接近开发者已有工具链、文件系统、命令行和版本控制，而不是把所有工作塞进一个新编辑器。",
     "evidenceIds": ["01-latent-space-claude-code-terminal", "02-ai-engineer-evolution-agentic-coding", "06-yc-inside-claude-code"],
@@ -8,6 +9,7 @@
   },
   {
     "id": "claim-side-project",
+    "level": "B",
     "title": "Claude Code 的起点更像内部 side project，而不是一开始就被规划好的大产品。",
     "summary": "早期材料反复出现内部工具、快速 demo、用户反馈推动功能增长的线索。",
     "evidenceIds": ["06-yc-inside-claude-code", "18-claude-reflecting-one-year", "05-peterman-boris-career-claude-code"],
@@ -15,6 +17,7 @@
   },
   {
     "id": "claim-antfooding",
+    "level": "A",
     "title": "Claude Code 团队最重要的产品方法是 antfooding。",
     "summary": "团队把 Claude Code 用在 Claude Code 自己身上，让真实摩擦直接变成功能优先级。",
     "evidenceIds": ["03-behind-the-craft-ai-native-team", "04-every-ai-i-use-like-builders", "09-lenny-cat-product-team"],
@@ -22,6 +25,7 @@
   },
   {
     "id": "claim-context-is-operating-system",
+    "level": "B",
     "title": "Agent 的瓶颈不是提示词，而是上下文工程和外部工作台。",
     "summary": "CLAUDE.md、skills、subagents、文件系统、hooks 和 sandbox 共同构成 agent 的操作环境。",
     "evidenceIds": ["02-ai-engineer-evolution-agentic-coding", "21-thariq-agent-sdk-workshop", "08-pragmatic-engineer-building-claude-code"],
@@ -29,6 +33,7 @@
   },
   {
     "id": "claim-plan-mode",
+    "level": "A",
     "title": "Plan Mode 是把 agent 从“立刻执行”改造成“先建立可审查意图”的关键交互。",
     "summary": "它不是单纯慢下来，而是给人类一个可介入、可修正、可分享的决策界面。",
     "evidenceIds": ["02-ai-engineer-evolution-agentic-coding", "04-every-ai-i-use-like-builders"],
@@ -36,6 +41,7 @@
   },
   {
     "id": "claim-coding-solved",
+    "level": "B",
     "title": "“Coding is solved”不是工程师消失，而是代码生产门槛和组织瓶颈重排。",
     "summary": "Boris 与 Fiona 的访谈都把焦点从写代码转向验证、产品判断、系统设计和团队规范。",
     "evidenceIds": ["07-lenny-boris-after-coding-solved", "13-platformer-boris-end-software-engineer", "19-lenny-fiona-ai-pilled-engineering"],
@@ -43,6 +49,7 @@
   },
   {
     "id": "claim-subagents",
+    "level": "B",
     "title": "Subagents 把 Claude Code 从单次对话扩展为可并行探索的任务系统。",
     "summary": "它适合代码库探索、研究分工、评审、测试和动态工作流，但也放大了验证和权限管理的重要性。",
     "evidenceIds": ["06-yc-inside-claude-code", "12-big-technology-boris-tokenmaxxing", "21-thariq-agent-sdk-workshop"],
@@ -50,6 +57,7 @@
   },
   {
     "id": "claim-product-speed",
+    "level": "B",
     "title": "Claude Code 的产品速度来自更短的反馈回路，而不是更多流程。",
     "summary": "Cat Wu 多次强调 demo、eval、launch room 和模型能力变化下的产品组织方式。",
     "evidenceIds": ["03-behind-the-craft-ai-native-team", "09-lenny-cat-product-team", "11-techcrunch-cat-anticipate-needs"],
@@ -57,6 +65,7 @@
   },
   {
     "id": "claim-safety",
+    "level": "A",
     "title": "Claude Code 越自治，sandbox、权限分类器和审计越成为产品能力的一部分。",
     "summary": "安全不是旁路限制，而是让 agent 能做更长任务的前提。",
     "evidenceIds": ["20-jackie-bow-cybersecurity-clue", "16-scale-ai-boris-fireside", "17-vergecast-how-claude-code-claude-codes"],
@@ -64,6 +73,7 @@
   },
   {
     "id": "claim-competitors",
+    "level": "C",
     "title": "Claude Code、Cursor、Codex 的竞争不是“谁补全更好”，而是谁定义 agent 的工作场。",
     "summary": "Claude Code 偏终端和 harness，Cursor 偏 IDE/workspace，Codex 偏 ChatGPT 账号体系下的 cloud/CLI/app 统一。",
     "evidenceIds": ["12-big-technology-boris-tokenmaxxing", "13-platformer-boris-end-software-engineer", "14-acquired-workos-boris-building-claude-code"],
@@ -71,6 +81,7 @@
   },
   {
     "id": "claim-audio-archive",
+    "level": "C",
     "title": "访谈音频和字幕是复核语气与上下文的素材库，不应替代原始来源链接。",
     "summary": "站点首版只展示元信息、公开来源和可引用片段，大音频后续确认授权后再公开托管。",
     "evidenceIds": ["01-latent-space-claude-code-terminal", "18-claude-reflecting-one-year", "19-lenny-fiona-ai-pilled-engineering"],
@@ -78,6 +89,7 @@
   },
   {
     "id": "claim-human-agent-team",
+    "level": "B",
     "title": "Claude Code 的终局叙事正在从个人效率工具转向 human-agent team。",
     "summary": "Desktop、Cowork、Tag、team workspace 和 agent identity 共同指向组织级 agent 协作。",
     "evidenceIds": ["17-vergecast-how-claude-code-claude-codes", "19-lenny-fiona-ai-pilled-engineering", "11-techcrunch-cat-anticipate-needs"],

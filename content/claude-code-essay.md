@@ -176,7 +176,13 @@ Anthropic 内部有一个词，叫 **antfooding**——他们的 dogfooding。Ca
 
 到这里会出现一个自然的担忧：一个能读你代码、改你文件、跑你 shell 的 agent，如果放手让它自治，会不会失控？
 
-这是所有"vibe coding"（凭感觉让 AI 写代码）批评者的核心顾虑。而 Claude Code 的回答是：**自治和可控不是对立的，相反，越是要让它自治，越是要把可控性做成产品能力本身**。
+这是所有"vibe coding"批评者最核心的顾虑。2025 年 2 月，Andrej Karpathy 造了那个后来引爆全行业的词：
+
+> "There's a new kind of coding I call 'vibe coding', where you fully give in to the vibes, embrace exponentials, and forget that the code even exists." —— Andrej Karpathy，2025-02-02 推文`[^karpathy-vibe]`
+
+"忘掉代码本身存在"——这句话精准地刺中了焦虑：如果开发者真的不再读自己部署的代码，谁来保证它是对的？Claude Code 的回答不是回避这个顾虑，而是**把答案做进了产品**：自治和可控不是对立的，越是要让它自治，越是要把可控性做成能力本身。
+
+### 验证：把检查变成 agent 迭代循环的一部分
 
 Boris 在 AI Engineer talk 里反复强调的，其实不是"让 agent 写代码"，而是"**给 agent 一个可以验证的目标，让它自己迭代**"：
 
@@ -184,21 +190,49 @@ Boris 在 AI Engineer talk 里反复强调的，其实不是"让 agent 写代码
 
 > "Give it some kind of target to iterate against." —— 同上 `[A]`
 
-他甚至给出了一个具体的 TDD 工作流：让 Claude 先写测试（明确告诉它测试现在不会过），commit，再写代码，再 commit `[A]`。这里的深意是：**验证不再是人去检查 agent 的产出，而是把验证本身变成 agent 迭代循环的一部分**。
+他甚至给出一个具体的 TDD 工作流：让 Claude 先写测试（明确告诉它测试现在不会过），commit，再写代码，再 commit `[A]`。这里的深意是——**验证不再是人去逐行检查 agent 的产出，而是把验证本身变成 agent 迭代循环的一部分**。agent 产出一个变化，系统（测试/lint/typecheck）立刻给它反馈，它再修。人不用盯着每一次修改，只需要守住那个"可验证的目标"。
 
-而在权限和安全层面，Claude Code 官方的回顾里有一个很有意思的反直觉观点——关于 auto mode（自动批准权限）：
+### 权限疲劳：人审每一条提示，反而更不安全
+
+但比"验证产出"更微妙的是"**验证权限**"。一个能跑 shell 的 agent，每一次执行命令都该问人吗？直觉说"当然，越多人审越安全"。Boris 在 Scale AI 的炉边对话里，给出了完全相反的实证：
+
+> "The goal of that human in the loop was to improve security. But actually what's happening is that it is hurting security because people are just like they have this prompt fatigue. They just keep saying yes without actually reading the details." —— Boris，Scale AI `[A]`
+
+> "An engineer sitting there has to approve it or decline... over time it felt like you get kind of like a little lazy and... I just kept saying yes. I wasn't really reading the commands." —— 同上 `[A]`
+
+这就是 prompt fatigue（提示疲劳）。让人审查每一条权限，听起来安全，实操中人会麻木、会无脑点 yes——**人这道防线在疲劳下是会失效的**。Claude Code 的解法是 auto mode：把常规放行交给一个权限分类器，只在真正重要的决策点叫醒人类。官方回顾里描述了团队最初有多抗拒这个想法：
 
 > "The first time someone pitched it, I was like, route the prompt for a model? No way. That's not going to work. And then it actually turns out empirically, it works really, really well." —— Anthropic 官方回顾 `[A]`
 
-> "We feel that auto mode is more safe than reading every single permission prompt, because it means that your only paying attention to the most important thing." —— 同上 `[A]`
+> "We feel that auto mode is more safe than reading every single permission prompt, because it means that you're only paying attention to the most important thing." —— 同上 `[A]`
 
-这是一个深刻的洞察：**让人审查每一个权限提示，反而更不安全**——因为人会疲劳、会无脑点同意。把常规的放行交给一个分类器，只在真正重要的决策点叫醒人类，反而让人保持警觉。这就是 Boris 说的"route the prompt for a model"——用一个模型来做权限分类。
+而 auto mode 还解锁了一个更重要的东西——**长任务**：
 
-> "Security is one of these things. Like you can talk about it and then it's a totally different thing to actually do it correctly." —— Anthropic 官方回顾 `[A]`
+> "The thing that it unblocks is very long running agents. Because you don't have to sit there saying yes or no, it means I can now run Claude for hours or for days." —— Boris，Scale AI `[A]`
 
-> "It's just all about like always red teaming, always pentesting, always looking, always having a threat model." —— 同上 `[A]`
+换句话说，可控性设计不是"拖慢 agent"，而是"让 agent 能被放出去做以小时甚至天计的任务"的前提。这正好回应了序章那个隐含问题：Boris 一天能提 150 个 PR，不是因为他盯着每一次修改，而是因为权限分类器 + 验证循环替他守住了底线。
 
-`[C]` **本文判断**：这正是 Claude Code 和普通"vibe coding"的分界线。vibe coding 是放手让它写，然后祈祷；Claude Code 的产品哲学是——**agent 负责产生变化，人类和系统负责验证变化**。sandbox、permission classifier、audit trail、checkpoint、rollback，这些不是"限制 agent 的枷锁"，而是"让 agent 能被放心地放出去做长任务"的前提条件。这是本文分析，由 Boris 的验证迭代论述 + 官方安全论述支撑。
+### 边界与审计：安全团队的真实案例
+
+这一切不是理论。Anthropic 自己的安全团队用 Claude Code 建了一个叫 CLUE 的威胁检测平台——30 天内自动化了约 12,000 次查询和 27,000 次工具调用，节省约 1,870 小时（234 人日）的手工工作量，把误报率从约 33% 降到 7%`[^clue-case]`。负责这个项目的 Jackie Bow 给出了"如何让 agent 安全自治"最实在的配方——**给边界，留策略**：
+
+> "The key is giving Claude boundaries (what tools it can use, what data it can access) while leaving the strategy open." —— Jackie Bow，Anthropic 安全团队 `[A]`
+
+> "Every investigation can be audited for exactly what Claude examined and how it reached its conclusions." —— 同上 `[A]`
+
+"留策略开放"意味着不把 agent 锢成死流程，而是给它目标和工具让它自己探索；"给边界"意味着它能动用的工具和数据是受限的；"可审计"意味着它走过的每一步都留痕、可回溯。这三件事合起来，才是"自治"能成立的工程条件。Boris 把同一层逻辑说得更直接：
+
+> "Agents can introduce vulnerabilities the same way that people can." —— Boris，Scale AI `[A]`
+
+> "We're actually getting to the point where Claude security is catching issues that even pen testers didn't catch." —— 同上 `[A]`
+
+> "It's just all about like always red teaming, always pentesting, always looking, always having a threat model." —— Anthropic 官方回顾 `[A]`
+
+### vibe coding 的边界：自治不是放手
+
+回到 Karpathy 那句"忘掉代码本身存在"。Claude Code 的整个产品哲学，恰恰是对这句话的**修正**：你可以忘掉"逐行写代码"，但不能忘掉"验证产出"和"守住边界"。vibe coding 的危险不在于用 AI 写代码，而在于**跳过了验证循环**——写完就部署，祈祷它对。
+
+`[C]` **本文判断**：这正是 Claude Code 和普通 vibe coding 的分界线。vibe coding 是放手让它写、然后祈祷；Claude Code 的产品哲学是——**agent 负责产生变化，人类和系统负责验证变化**。sandbox、permission classifier、audit trail、checkpoint、rollback，这些不是"限制 agent 的枷锁"，而是"让 agent 能被放心地放出去做长任务"的前提条件。一篇只有"放手"没有"验证"的叙事是不完整的，这也是为什么这一章必须同时讲 auto mode 的解放和它的代价。这是本文分析，由 Boris 的验证迭代论述、权限疲劳实证、Jackie Bow 的边界/审计案例共同支撑。
 
 ---
 
@@ -252,55 +286,112 @@ Claude Code 真正在定义的，不是一个"更好的补全"，也不是"又�
 
 答案就是这七章——一个能接触真实环境的身体（终端 + harness），一个让意图可被审查的界面（Plan Mode），一个把真实摩擦变成产品速度的组织方法（antfooding），一套把验证做成能力而非枷锁的可控性设计（sandbox + permission classifier），以及一个让人从执行者变成指挥者的协作模型（human-agent team）。
 
+### 一个必须承认的边界
+
+但在收尾之前，得诚实地说清楚这篇特稿的视角边界。本文的证据绝大部分来自 Anthropic 内部——Boris、Cat、Fiona、Thariq，以及 Anthropic 自己的官方材料。这是一篇**从内部视角解剖 Claude Code** 的文章，不是一份中立的行业评估。竞品（Cursor、Codex、Aider、Devin）有自己的、同样有力的叙事，本文没有同等篇幅去展开它们`[^competitors-note]`。Karpathy 的 vibe coding 批判也只是被引用，没有被充分辩论。
+
+换句话说：这篇文章解释了 Claude Code **为什么这样设计**，但没有、也不可能证明它**一定会赢**。读者应当带着这个前提去判断。
+
+### 不要看今天，看六个月后
+
 Boris 在 YC 访谈里说过一句很适合收尾的话，关于他做产品的底层信念：
 
 > "We don't build for the model of today. We build for the model six months from now." —— Boris，YC 访谈 `[A]`
 
-这句话既是 Claude Code 的产品哲学，也是这篇特稿想留给读者的判断：**理解 Claude Code，不要看它今天能做什么，要看它为"六个月后的模型"搭好了什么样的工作台。**
+但同样是他，在 Scale AI 的炉边对话里给出了一个更克制、更接近真实工作状态的注脚——这个领域变化太快，长计划是奢侈的：
 
-而那个工作台——agent 的 harness、可审查的 Plan Mode、验证层、human-agent team——恰恰就是"coding is solved 之后，工程师还剩下什么"这个问题的答案本身。
+> "This space is changing too fast. The exponential is crazy. You just have to hang on and plan a little bit at a time." —— Boris，Scale AI `[A]`
 
-剩下的，不是写代码。是设计这个工作台，并决定让 agent 在里面，走多远。
+> "We plan on a weekly or monthly cycle. We don't have a one-year plan." —— 同上 `[A]`
+
+而在 Big Technology 访谈里，他提醒每一个想用这套工具的人，保持一种"初学者心态"——因为下一个模型可能突然把之前做不到的事做对：
+
+> "You always need this beginner mindset to retry the technology and use it for a thing it was not good at before, because the next model might just do it perfectly right." —— Boris，Big Technology `[A]`
+
+> "Fundamentally what people are missing in this conversation is, in the end it's a person that has to talk to Claude to ask Claude to do this thing." —— 同上 `[A]`
+
+最后这句尤其值得记住。无论 agent 多自治，**最终还是有一个具体的人，在用自然语言对它说出那个意图**。那个人要问对问题、要审对计划、要守住边界——这才是"coding is solved 之后，工程师还剩什么"的真正答案。
+
+剩下的，不是写代码。是设计这个工作台，问对问题，并决定让 agent 在里面，走多远。
+
+[^karpathy-vibe]: Andrej Karpathy 推文，2025-02-02，"vibe coding" 定义，https://x.com/karpathy/status/1886192184808149383 ，accessed 2026-06-29。
+[^clue-case]: Anthropic 官方博客，How Anthropic's cybersecurity team built a threat detection platform with Claude Code，https://claude.com/blog/how-anthropic-uses-claude-cybersecurity ，accessed 2026-06-29。数据（12,000 次查询 / 27,000 次工具调用 / 1,870 小时 / 误报 33%→7%）来自该案例。
+[^competitors-note]: 竞品一手资料可见各官方渠道：Cursor（cursor.com/blog）、OpenAI Codex、Aider（aider.chat）、Devin（Cognition）。本文不做等深度展开。
 
 ---
 
 ## 附录 · 证据表
 
-本文使用的全部一手来源，按证据等级分组。
+本文每个关键判断的证据等级与支撑来源，由 `claims.json` + `sources.json` 程序生成（`npm run build:essay-evidence-table`），杜绝手工漂移。**A** = 作者/官方直接原话，**B** = 多材料归纳，**C** = 本文分析判断（可争议）。A 级里访谈原话（A¹）与官方文档（A²）均已逐条可核验。
+
+<!-- EVIDENCE-TABLE:START -->
+<!-- 由 scripts/build-essay-evidence-table.mjs 自动生成，勿手改 -->
 
 ### A 级 · 作者访谈 / 官方直接原话
 
-| 来源 | 人物 | 日期 | 本文引用处 |
-|---|---|---|---|
-| Sequoia《Why coding is solved》炉边对话 | Boris Cherny | 2026 | 序章（100% 代码 / 150 PRs）、第六章（多 agent 军队、loops） |
-| Pragmatic Engineer《Building Claude Code》 | Boris Cherny | 2025 | 序章（80% 数据）、第二章（harness 定义）、第三章（Plan Mode 工作流） |
-| Latent Space《Claude Code: Agent in Your Terminal》 | Boris Cherny + Cat Wu | 2025-05 | 第一章（终端访问力、Unix utility、CSV 管道） |
-| YC《Inside Claude Code》 | Boris Cherny | 2025 | 第一章（CLI 起源、反直觉）、起源故事（2024-09 原型、DAU 垂直增长）、尾声（为六个月后的模型而建） |
-| AI Engineer World's Fair talk | Boris Cherny | 2025-07 | 第二章（CLAUDE.md、教 agent 用工具）、第三章（Plan Mode 发布、验证迭代、TDD） |
-| Behind the Craft / Peter Yang | Cat Wu | 2025-09 | 第一章（终端极简）、第三章（Plan Mode 起源内幕）、第四章（反馈密度、优先级） |
-| Every AI I Use Like Builders / Dan Shipper | Cat Wu + Boris Cherny | 2025-10 | 第四章（antfooding 70-80%、demos 是货币） |
-| Lenny's Podcast（Cat） | Cat Wu | 2025 | 第四章（6 个月→1 天、launch room、research preview） |
-| Lenny's Podcast（Fiona） | Fiona Fung | 2026 | 第六章（8 倍 ship、high agency、孤独感） |
-| Anthropic 官方回顾《Reflecting one year》 | 官方 | 2026 | 第五章（auto mode、安全 red teaming） |
-| Anthropic 官方博客《Building effective human-agent teams》 | 官方 | 2026-06-24 | 第六章（team workspace 方向） |
+引号内为逐字稿原文，可在对应访谈核验。
 
-### B 级 · 多材料归纳（非单句原话，多条材料共同指向）
+- **Claude Code 的第一性原理不是 IDE，而是 terminal-native agent harness。**
+  - [Claude Code: Anthropic's Agent in Your Terminal](https://www.latent.space/p/claude-code) · Cat Wu+Boris Cherny · 2025-05-07
+  - [Claude Code & the evolution of agentic coding](https://www.youtube.com/watch?v=Lue8K2jqfKk) · Boris Cherny · 2025-07-04
+  - [Inside Claude Code With Its Creator Boris Cherny](https://www.youtube.com/watch?v=PQU9o_5rHC4) · Boris Cherny · 2026-02-17
+- **Claude Code 团队最重要的产品方法是 antfooding。**
+  - [Inside Claude Code: How an AI Native Team Actually Works](https://creatoreconomy.so/p/inside-claude-code-how-an-ai-native-actually-works-cat-wu) · Cat Wu · 2025-09-14
+  - [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it) · Cat Wu+Boris Cherny · 2025-10-29
+  - [How Anthropic's product team moves faster than anyone else](https://www.lennysnewsletter.com/p/how-anthropics-product-team-moves) · Cat Wu · 2026-04-23
+- **Plan Mode 是把 agent 从“立刻执行”改造成“先建立可审查意图”的关键交互。**
+  - [Claude Code & the evolution of agentic coding](https://www.youtube.com/watch?v=Lue8K2jqfKk) · Boris Cherny · 2025-07-04
+  - [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/how-to-use-claude-code-like-the-people-who-built-it) · Cat Wu+Boris Cherny · 2025-10-29
+- **Claude Code 越自治，sandbox、权限分类器和审计越成为产品能力的一部分。**
+  - [How Anthropic's cybersecurity team built a threat detection platform with Claude Code](https://claude.com/blog/how-anthropic-uses-claude-cybersecurity) · Jackie Bow · 2026-05
+  - [Fireside Chat with Boris Cherny](https://www.youtube.com/watch?v=Z47vatpsGPI) · Boris Cherny · 2026-06
+  - [How Claude Code Claude Codes](https://www.theverge.com/podcast/883604/claude-code-ai-future-creator-privacy-vergecast) · Boris Cherny · 2026-06
 
-- **harness 的完整组成**（文件系统/shell/git/tests/permissions/MCP/hooks/CLAUDE.md/sandbox）：由第二章多条 Boris 原话 + Thariq Agent SDK workshop 共同指向。
-- **"瓶颈是上下文工程而非 prompt"**：Boris 多段关于 CLAUDE.md 与"教 agent 用工具"的论述归纳。
-- **Explore → Plan → Execute → Verify 循环**：Boris 在 AI Engineer talk + Pragmatic Engineer 的工作流描述归纳。
-- **antfooding = 短反馈循环替代猜测**：Cat 在 Behind the Craft + Every AI + Lenny 多段归纳。
-- **工程师职责迁移**：Boris（coding is solved 表态）+ Fiona（high agency / 8x ship）共同指向。
+### B 级 · 多材料归纳
+
+非单句原话，由多条材料共同指向。
+
+- **Claude Code 的起点更像内部 side project，而不是一开始就被规划好的大产品。**
+  - [Inside Claude Code With Its Creator Boris Cherny](https://www.youtube.com/watch?v=PQU9o_5rHC4) · Boris Cherny · 2026-02-17
+  - [Reflecting on a year of Claude Code](https://www.youtube.com/watch?v=Hth_tLaC2j8) · Boris Cherny+Cat Wu · 2026-06
+  - [Boris Cherny on how his career grew](https://www.developing.dev/p/boris-cherny-creator-of-claude-code) · Boris Cherny · 2025-12
+- **Agent 的瓶颈不是提示词，而是上下文工程和外部工作台。**
+  - [Claude Code & the evolution of agentic coding](https://www.youtube.com/watch?v=Lue8K2jqfKk) · Boris Cherny · 2025-07-04
+  - [Claude Agent SDK Full Workshop](https://www.youtube.com/watch?v=TqC1qOfiVcQ) · Thariq Shihipar · 2026
+  - [Building Claude Code with Boris Cherny](https://newsletter.pragmaticengineer.com/p/building-claude-code-with-boris-cherny) · Boris Cherny · 2026-03-04
+- **“Coding is solved”不是工程师消失，而是代码生产门槛和组织瓶颈重排。**
+  - [Head of Claude Code: What happens after coding is solved](https://www.lennysnewsletter.com/p/head-of-claude-code-what-happens) · Boris Cherny · 2026-02-19
+  - [Claude Code's creator on the end of the software engineer](https://www.platformer.news/boris-cherny-interview-ai-jobs/) · Boris Cherny · 2026-05-26
+  - [What happens after coding is solved?](https://www.lennysnewsletter.com/p/building-the-most-ai-pilled-engineering) · Fiona Fung · 2026-06-21
+- **Subagents 把 Claude Code 从单次对话扩展为可并行探索的任务系统。**
+  - [Inside Claude Code With Its Creator Boris Cherny](https://www.youtube.com/watch?v=PQU9o_5rHC4) · Boris Cherny · 2026-02-17
+  - [Claude Code Head Boris Cherny: Insane Growth, Tokenmaxxing, AI Agents' Next Frontier](https://www.youtube.com/watch?v=Z6IT4gjrcPE) · Boris Cherny · 2026-05-20
+  - [Claude Agent SDK Full Workshop](https://www.youtube.com/watch?v=TqC1qOfiVcQ) · Thariq Shihipar · 2026
+- **Claude Code 的产品速度来自更短的反馈回路，而不是更多流程。**
+  - [Inside Claude Code: How an AI Native Team Actually Works](https://creatoreconomy.so/p/inside-claude-code-how-an-ai-native-actually-works-cat-wu) · Cat Wu · 2025-09-14
+  - [How Anthropic's product team moves faster than anyone else](https://www.lennysnewsletter.com/p/how-anthropics-product-team-moves) · Cat Wu · 2026-04-23
+  - [Anthropic's Cat Wu says AI will anticipate your needs](https://techcrunch.com/2026/05/13/anthropics-cat-wu-says-that-in-the-future-ai-will-anticipate-your-needs-before-you-know-what-they-are/) · Cat Wu · 2026-05-13
+- **Claude Code 的终局叙事正在从个人效率工具转向 human-agent team。**
+  - [How Claude Code Claude Codes](https://www.theverge.com/podcast/883604/claude-code-ai-future-creator-privacy-vergecast) · Boris Cherny · 2026-06
+  - [What happens after coding is solved?](https://www.lennysnewsletter.com/p/building-the-most-ai-pilled-engineering) · Fiona Fung · 2026-06-21
+  - [Anthropic's Cat Wu says AI will anticipate your needs](https://techcrunch.com/2026/05/13/anthropics-cat-wu-says-that-in-the-future-ai-will-anticipate-your-needs-before-you-know-what-they-are/) · Cat Wu · 2026-05-13
 
 ### C 级 · 本文分析判断（可争议）
 
-- "终端是能力优先于形态的有意识选择"（第一章）
-- "Plan Mode 把意图变成可审查对象"（第三章）
-- "antfooding 把产品决策外包给摩擦频率"（第四章）
-- "验证是能力而非枷锁，是与 vibe coding 的分界"（第五章）
-- "终局是从执行者到 agent 工作系统指挥者的迁移"（第六章）
+本文自己的判断，被 A/B 级证据支持，但不伪装成作者原话。
 
-> 这些是本文自己的判断。它们被 A/B 级证据支持，但不伪装成作者原话。欢迎质疑。
+- **Claude Code、Cursor、Codex 的竞争不是“谁补全更好”，而是谁定义 agent 的工作场。**
+  - [Claude Code Head Boris Cherny: Insane Growth, Tokenmaxxing, AI Agents' Next Frontier](https://www.youtube.com/watch?v=Z6IT4gjrcPE) · Boris Cherny · 2026-05-20
+  - [Claude Code's creator on the end of the software engineer](https://www.platformer.news/boris-cherny-interview-ai-jobs/) · Boris Cherny · 2026-05-26
+  - [Boris Cherny on building Claude Code](https://www.youtube.com/watch?v=RkQQ7WEor7w) · Boris Cherny · 2026-06
+- **访谈音频和字幕是复核语气与上下文的素材库，不应替代原始来源链接。**
+  - [Claude Code: Anthropic's Agent in Your Terminal](https://www.latent.space/p/claude-code) · Cat Wu+Boris Cherny · 2025-05-07
+  - [Reflecting on a year of Claude Code](https://www.youtube.com/watch?v=Hth_tLaC2j8) · Boris Cherny+Cat Wu · 2026-06
+  - [What happens after coding is solved?](https://www.lennysnewsletter.com/p/building-the-most-ai-pilled-engineering) · Fiona Fung · 2026-06-21
+
+<!-- EVIDENCE-TABLE:END -->
+
+> C 级是本文自己的判断，被 A/B 级证据支持，但不伪装成作者原话。欢迎质疑。
 
 ---
 

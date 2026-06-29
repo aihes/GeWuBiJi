@@ -17,6 +17,21 @@ const graph = readJson('graph.json')
 
 const errors = []
 
+// kind 白名单：interview/talk 为作者类（需 people）；其余为官方/第三方/数据类（people 可空）
+const SOURCE_KINDS = new Set([
+  'interview',
+  'talk',
+  'blog',
+  'doc',
+  'paper',
+  'benchmark',
+  'competitor',
+  'critique',
+  'changelog',
+])
+const KINDS_NEED_PEOPLE = new Set(['interview', 'talk', 'blog'])
+const CLAIM_LEVELS = new Set(['A', 'B', 'C'])
+
 function requireField(item, field, label) {
   if (item[field] === undefined || item[field] === null || item[field] === '') {
     errors.push(`${label} missing ${field}`)
@@ -30,8 +45,16 @@ sources.forEach((source) => {
   requireField(source, 'url', `source ${source.id || '(unknown)'}`)
   requireField(source, 'date', `source ${source.id || '(unknown)'}`)
 
-  if (!Array.isArray(source.people) || source.people.length === 0) {
-    errors.push(`source ${source.id} missing people`)
+  requireField(source, 'kind', `source ${source.id || '(unknown)'}`)
+  if (source.kind && !SOURCE_KINDS.has(source.kind)) {
+    errors.push(`source ${source.id} has invalid kind "${source.kind}" (allowed: ${[...SOURCE_KINDS].join('|')})`)
+  }
+
+  // people 仅对作者类来源（interview/talk/blog）必填；doc/benchmark/changelog/paper 等可空
+  if (KINDS_NEED_PEOPLE.has(source.kind)) {
+    if (!Array.isArray(source.people) || source.people.length === 0) {
+      errors.push(`source ${source.id} (kind=${source.kind}) missing people`)
+    }
   }
   if (!Array.isArray(source.themes) || source.themes.length === 0) {
     errors.push(`source ${source.id} missing themes`)
@@ -59,6 +82,10 @@ claims.forEach((claim) => {
   requireField(claim, 'id', `claim ${claim.id || '(unknown)'}`)
   requireField(claim, 'title', `claim ${claim.id || '(unknown)'}`)
   requireField(claim, 'summary', `claim ${claim.id || '(unknown)'}`)
+  requireField(claim, 'level', `claim ${claim.id || '(unknown)'}`)
+  if (claim.level && !CLAIM_LEVELS.has(claim.level)) {
+    errors.push(`claim ${claim.id} has invalid level "${claim.level}" (allowed: A|B|C)`)
+  }
   if (!Array.isArray(claim.evidenceIds) || claim.evidenceIds.length === 0) {
     errors.push(`claim ${claim.id} missing evidenceIds`)
   }
