@@ -122,6 +122,8 @@ Thariq Shihipar 在 Agent SDK workshop 里更进一步，把这个问题提升�
   <figcaption>图 2 · Plan Mode 把模糊的意图，变成一份人类可读、可改、可否决的计划清单（概念示意插画，非数据图）</figcaption>
 </figure>
 
+<!-- AGENT-LOOP -->
+
 Boris 在 AI Engineer talk 里给出的核心工作流只有一句话：
 
 > "Have Claude code explore and make a plan and run it by me before it writes code." —— Boris，AI Engineer talk `[A]`
@@ -222,6 +224,33 @@ Boris 在 AI Engineer talk 里反复强调的，其实不是"让 agent 写代码
 
 换句话说，可控性设计不是"拖慢 agent"，而是"让 agent 能被放出去做以小时甚至天计的任务"的前提。这正好回应了序章那个隐含问题：Boris 一天能提 150 个 PR，不是因为他盯着每一次修改，而是因为权限分类器 + 验证循环替他守住了底线。
 
+<div class="cc-mech">
+<svg viewBox="0 0 720 200" role="img" aria-label="权限分类器工作流：请求经分类器分流，常规放行、重要叫醒人类">
+  <defs>
+    <marker id="arrA" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L6,4 L0,8 z" fill="#a78bfa"/></marker>
+  </defs>
+  <g font-family="JetBrains Mono, monospace" font-size="12" fill="#d8d4e8">
+    <rect x="16" y="78" width="120" height="44" rx="8" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="76" y="98" text-anchor="middle">agent 请求</text>
+    <text x="76" y="114" text-anchor="middle" fill="#9a93ae" font-size="10">run / edit / shell</text>
+    <line x1="136" y1="100" x2="262" y2="100" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrA)"/>
+    <rect x="266" y="66" width="150" height="68" rx="8" fill="rgba(167,139,250,0.08)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="341" y="92" text-anchor="middle" fill="#fbfff9" font-weight="600">permission</text>
+    <text x="341" y="108" text-anchor="middle" fill="#fbfff9" font-weight="600">classifier</text>
+    <text x="341" y="124" text-anchor="middle" fill="#9a93ae" font-size="10">route the prompt</text>
+    <line x1="416" y1="86" x2="546" y2="46" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrA)"/>
+    <line x1="416" y1="114" x2="546" y2="154" stroke="#f2c078" stroke-width="1.5" marker-end="url(#arrA)"/>
+    <rect x="550" y="24" width="150" height="44" rx="8" fill="none" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="625" y="44" text-anchor="middle">常规：自动放行</text>
+    <text x="625" y="60" text-anchor="middle" fill="#9a93ae" font-size="10">低风险 / 可审计</text>
+    <rect x="550" y="132" width="150" height="44" rx="8" fill="none" stroke="#f2c078" stroke-width="1.5"/>
+    <text x="625" y="152" text-anchor="middle" fill="#f2c078">重要：叫醒人类</text>
+    <text x="625" y="168" text-anchor="middle" fill="#9a93ae" font-size="10">高风险 / 需确认</text>
+  </g>
+</svg>
+<div class="mech-cap">图 5 · 权限分类器：把常规放行交给分类器，只在重要决策点叫醒人类——对抗 prompt fatigue，同时解锁长任务</div>
+</div>
+
 ### 边界与审计：安全团队的真实案例
 
 这一切不是理论。Anthropic 自己的安全团队用 Claude Code 建了一个叫 CLUE 的威胁检测平台——30 天内自动化了约 12,000 次查询和 27,000 次工具调用，节省约 1,870 小时（234 人日）的手工工作量，把误报率从约 33% 降到 7%`[^clue-case]`。负责这个项目的 Jackie Bow 给出了"如何让 agent 安全自治"最实在的配方——**给边界，留策略**：
@@ -292,7 +321,39 @@ Fiona Fung（Anthropic 工程组织负责人）在 Lenny 播客里给出的，�
 
 他甚至用 Claude Code 的 `/loop` 功能，让 cron 定时跑一些自治任务——比如盯着他的 PR、修 CI、自动 rebase、处理 flaky test `[A]`。
 
-这已经不是"一个人用工具"，而是"**一个人指挥一支多 agent 团队**"。
+这已经不是"一个人用工具"，而是"**一个人指挥一支多 agent 团队**"。Anthropic 自己在工程博客里披露，他们用 orchestrator-worker（主控 + 并行子 agent）架构搭建多 agent 研究系统时，相比单 agent 取得了约 90.2% 的性能提升`[^multi-agent]`——这从工程上印证了"并行 subagents 能放大能力"。
+
+<div class="cc-mech">
+<svg viewBox="0 0 720 220" role="img" aria-label="orchestrator-worker 多 agent 架构：主控 agent 协调多个并行子 agent，结果汇入验证层">
+  <defs>
+    <marker id="arrB" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L6,4 L0,8 z" fill="#a78bfa"/></marker>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L6,4 L0,8 z" fill="#8bd0c4"/></marker>
+  </defs>
+  <g font-family="JetBrains Mono, monospace" font-size="12" fill="#d8d4e8">
+    <rect x="270" y="14" width="180" height="44" rx="8" fill="rgba(167,139,250,0.10)" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="360" y="34" text-anchor="middle" fill="#fbfff9" font-weight="600">orchestrator（主控 agent）</text>
+    <text x="360" y="50" text-anchor="middle" fill="#9a93ae" font-size="10">拆任务 · 汇总 · 验证</text>
+    <line x1="300" y1="58" x2="120" y2="110" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrB)"/>
+    <line x1="360" y1="58" x2="360" y2="110" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrB)"/>
+    <line x1="420" y1="58" x2="600" y2="110" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrB)"/>
+    <rect x="40" y="114" width="160" height="44" rx="8" fill="none" stroke="#8bd0c4" stroke-width="1.5"/>
+    <text x="120" y="134" text-anchor="middle">subagent · 探索</text>
+    <text x="120" y="150" text-anchor="middle" fill="#9a93ae" font-size="10">并行 · 代码库 / 研究</text>
+    <rect x="280" y="114" width="160" height="44" rx="8" fill="none" stroke="#8bd0c4" stroke-width="1.5"/>
+    <text x="360" y="134" text-anchor="middle">subagent · 执行</text>
+    <text x="360" y="150" text-anchor="middle" fill="#9a93ae" font-size="10">改代码 · 跑测试</text>
+    <rect x="520" y="114" width="160" height="44" rx="8" fill="none" stroke="#8bd0c4" stroke-width="1.5"/>
+    <text x="600" y="134" text-anchor="middle">subagent · 评审</text>
+    <text x="600" y="150" text-anchor="middle" fill="#9a93ae" font-size="10">验证 · 审查</text>
+    <line x1="120" y1="158" x2="300" y2="186" stroke="#8bd0c4" stroke-width="1.2" marker-end="url(#arrC)"/>
+    <line x1="360" y1="158" x2="360" y2="186" stroke="#8bd0c4" stroke-width="1.2" marker-end="url(#arrC)"/>
+    <line x1="600" y1="158" x2="420" y2="186" stroke="#8bd0c4" stroke-width="1.2" marker-end="url(#arrC)"/>
+    <rect x="260" y="184" width="200" height="28" rx="6" fill="none" stroke="#f2c078" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="360" y="202" text-anchor="middle" fill="#f2c078">验证层 · 汇总 · 可审计</text>
+  </g>
+</svg>
+<div class="mech-cap">图 6 · orchestrator-worker：主控 agent 拆解任务、并行子 agent 执行、结果汇入验证层（Anthropic 多 agent 研究系统报告 +90.2% 提升）</div>
+</div>
 
 <figure class="cc-fig">
   <img src="/claude-code/essay/human-agent-team.png" alt="Human-agent team 概念示意：人类指挥者协调多个 agent 节点，外圈是验证与权限边界" />
@@ -340,6 +401,25 @@ Fiona Fung（Anthropic 工程组织负责人）在 Lenny 播客里给出的，�
 - **自治度的光谱**：从 Aider（人在回路）到 Devin（偏全自治），Claude Code 选择了一个中间位置——足够自治以做长任务，但有 Plan Mode、permission classifier、audit 把人留在关键决策点上（见第五章）。这个"中间位置"恰恰是它能在可控性和能力之间取得平衡的原因。
 
 `[C]` **本文判断**：这场竞争的终局，不取决于谁的补全更顺，而取决于谁定义的环境能让 agent 长期、可控、可验证地住进去。Claude Code 押注的是 terminal-native harness + 证据化验证 + human-agent team；Cursor 押注 IDE workspace；Codex 押注云与分发。谁的工作场假设更接近未来工程师和 agent 共事的真实形态，谁就拿到更长的牌。这是本文分析，承认其视角边界（见尾声）。
+
+---
+
+## 第八章 · 历史脉络：Claude Code 不是凭空出现的
+
+最后退一步看血缘。terminal-first 的 coding agent 不是 Claude Code 发明的——它站在一条更长的线上。理解这条线，才能理解它真正差异化在哪。
+
+<div class="cc-timeline">
+  <div class="tl-item"><span class="tl-when">2023-03</span><span class="tl-title">AutoGPT</span><span class="tl-desc">「自主 agent」概念第一次大规模爆发：给 LLM 一个目标 + 工具循环，让它自己规划执行。早期 demo 炫但不可靠。</span></div>
+  <div class="tl-item"><span class="tl-when">2023</span><span class="tl-title">Aider（Paul Gauthier，开源）</span><span class="tl-desc">terminal-first 的 AI 结对编程，以 git commit 为协作锚。最早证明了「在终端里 + 用 git」这条路线可行，Boris 多次把它当参照物。</span></div>
+  <div class="tl-item"><span class="tl-when">2024-03</span><span class="tl-title">Devin（Cognition）</span><span class="tl-desc">「第一个全自主 AI 软件工程师」——把 agent 自治度推向极端，也暴露了全自治在真实工程里的可信度问题。</span></div>
+  <div class="tl-item"><span class="tl-when">2024</span><span class="tl-title">Copilot CLI 等</span><span class="tl-desc">终端 agent 的早期形态陆续出现，但多数还停在「问答 + 单次生成」，没有真正的工程循环。</span></div>
+  <div class="tl-item"><span class="tl-when">2024-09</span><span class="tl-title">Claude Code 原型</span><span class="tl-desc">Boris 在终端里的 side project，给了 terminal + 文件系统 + 代码执行后，内部 DAU 垂直增长（见第一章起源故事）。</span></div>
+  <div class="tl-item"><span class="tl-when">2025-02 / 05</span><span class="tl-title">research preview → GA</span><span class="tl-desc">随 3.7 Sonnet 对外发布，Claude 4 时进入 GA，扩展到 GitHub Actions、VS Code、JetBrains。</span></div>
+  <div class="tl-item"><span class="tl-when">2025-07</span><span class="tl-title">Plan Mode + 工作流成型</span><span class="tl-desc">Explore→Plan→Execute→Verify 成为正式交互；同年中国团队的多 agent 研究系统披露（见第六章）。</span></div>
+  <div class="tl-item"><span class="tl-when">2026-06</span><span class="tl-title">human-agent teams</span><span class="tl-desc">从 single-player agent 延伸到多人类、多 agent 的 team workspace。</span></div>
+</div>
+
+`[C]` **本文判断**：这条线说明一件事——Claude Code 的差异化不在「终端」（Aider 早就在终端），也不在「agent」概念（AutoGPT/Devin 更早），而在它围绕终端搭起的**整套 harness + 可审查交互 + 验证层**，并把这套东西做成了一个能被组织采用的稳定产品。前面那些先驱验证了方向，Claude Code 把方向变成了工程现场能用的东西。
 
 ---
 
@@ -392,12 +472,13 @@ Boris 在 YC 访谈里说过一句很适合收尾的话，关于他做产品的�
 [^clue-case]: Anthropic 官方博客，How Anthropic's cybersecurity team built a threat detection platform with Claude Code，https://claude.com/blog/how-anthropic-uses-claude-cybersecurity ，accessed 2026-06-29。数据（12,000 次查询 / 27,000 次工具调用 / 1,870 小时 / 误报 33%→7%）来自该案例。
 [^swebench]: SWE-bench Verified 公开排行榜，https://www.swebench.com/ ，accessed 2026-06-29。分数：Claude 3.5 Sonnet ≈49%、Sonnet 4 72.7%、Opus 4 72.5%、4.5 Opus 76.8%。
 [^human-agent-teams]: Anthropic/Claude 官方博客，Building effective human-agent teams，2026-06-24，https://claude.com/blog/building-effective-human-agent-teams ，accessed 2026-06-29。
+[^multi-agent]: Anthropic 工程博客，How we built our multi-agent research system，2025-06-13，https://www.anthropic.com/engineering/multi-agent-research-system ，accessed 2026-06-29。其中报告 orchestrator-worker 架构相比单 agent 取得约 90.2% 的性能提升。
 [^competitors-note]: 竞品一手资料可见各官方渠道：Cursor（cursor.com/blog）、OpenAI Codex、Aider（aider.chat）、Devin（Cognition）。本文不做等深度展开。
 [^aider]: Aider 官网，https://aider.chat/ ，accessed 2026-06-29。terminal-first 开源 AI 结对编程工具，2023 年由 Paul Gauthier 发起。
 
 ---
 
-## 附录 · 证据表
+<h2 id="evidence-table">附录 · 证据表</h2>
 
 本文每个关键判断的证据等级与支撑来源，由 `claims.json` + `sources.json` 程序生成（`npm run build:essay-evidence-table`），杜绝手工漂移。**A** = 作者/官方直接原话，**B** = 多材料归纳，**C** = 本文分析判断（可争议）。A 级里访谈原话（A¹）与官方文档（A²）均已逐条可核验。
 

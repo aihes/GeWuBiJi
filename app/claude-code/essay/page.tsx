@@ -6,6 +6,7 @@ import gfm from 'remark-gfm'
 import html from 'remark-html'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import AgentLoopSection from '@/components/claude-code/AgentLoopSection'
 
 export const dynamic = 'force-static'
 
@@ -22,11 +23,11 @@ async function loadEssay() {
   const processed = await remark().use(gfm).use(html, { sanitize: false }).process(content)
   let htmlString = processed.toString()
 
-  // 证据等级：[A]/[B]/[C] code span → 彩色徽章
+  // 证据等级：[A]/[B]/[C] code span → 彩色徽章（可点击跳到附录证据表）
   htmlString = htmlString
-    .replace(/<code>\[A\]<\/code>/g, '<span class="ev ev-a" title="A · 直接证据">A</span>')
-    .replace(/<code>\[B\]<\/code>/g, '<span class="ev ev-b" title="B · 多材料归纳">B</span>')
-    .replace(/<code>\[C\]<\/code>/g, '<span class="ev ev-c" title="C · 本文分析判断">C</span>')
+    .replace(/<code>\[A\]<\/code>/g, '<a href="#evidence-table" class="ev ev-a" title="A · 直接证据 · 点击看证据表">A</a>')
+    .replace(/<code>\[B\]<\/code>/g, '<a href="#evidence-table" class="ev ev-b" title="B · 多材料归纳 · 点击看证据表">B</a>')
+    .replace(/<code>\[C\]<\/code>/g, '<a href="#evidence-table" class="ev ev-c" title="C · 本文分析判断 · 点击看证据表">C</a>')
 
   // 给 h2 注入锚点 id（按出现顺序），用于左侧目录
   const sections: EssaySection[] = []
@@ -39,7 +40,14 @@ async function loadEssay() {
     return `<h2 id="${id}">${title}</h2>`
   })
 
-  return { data: data as any, htmlString, sections }
+  // 在 <!-- AGENT-LOOP --> 标记处切分，注入 PixiJS 互动循环组件
+  const loopMarker = '<!-- AGENT-LOOP -->'
+  const loopIdx = htmlString.indexOf(loopMarker)
+  const htmlBefore = loopIdx >= 0 ? htmlString.slice(0, loopIdx) : htmlString
+  const htmlAfter = loopIdx >= 0 ? htmlString.slice(loopIdx + loopMarker.length) : ''
+  const hasLoop = loopIdx >= 0
+
+  return { data: data as any, htmlBefore, htmlAfter, hasLoop, sections }
 }
 
 function loadEssayPackManifest() {
@@ -71,7 +79,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function EssayPage() {
-  const { data, htmlString, sections } = await loadEssay()
+  const { data, htmlBefore, htmlAfter, hasLoop, sections } = await loadEssay()
   const pack = loadEssayPackManifest()
 
   return (
@@ -134,7 +142,11 @@ export default async function EssayPage() {
           </nav>
         </aside>
 
-        <article className="cc-essay min-w-0 max-w-[760px]" dangerouslySetInnerHTML={{ __html: htmlString }} />
+        <article className="cc-essay min-w-0 max-w-[760px]">
+          <div dangerouslySetInnerHTML={{ __html: htmlBefore }} />
+          {hasLoop && <AgentLoopSection />}
+          {htmlAfter && <div dangerouslySetInnerHTML={{ __html: htmlAfter }} />}
+        </article>
       </div>
 
       {/* 证据素材包下载 */}

@@ -306,6 +306,20 @@
     color: var(--cc-faint);
     text-align: center;
   }
+
+  /* 历史脉络时间线 */
+  .cc-timeline { position: relative; margin: 1.8em 0 1.8em 6px; padding-left: 22px; border-left: 1px solid var(--cc-rule); }
+  .cc-timeline .tl-item { position: relative; padding: 0 0 1.1em 6px; }
+  .cc-timeline .tl-item:last-child { padding-bottom: 0; }
+  .cc-timeline .tl-item::before { content: ''; position: absolute; left: -27px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: var(--cc-primary); box-shadow: 0 0 0 3px rgba(167,139,250,0.18); }
+  .cc-timeline .tl-when { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cc-primary); letter-spacing: 0.04em; }
+  .cc-timeline .tl-title { display: block; color: var(--cc-text); font-weight: 600; font-size: 0.95rem; margin-top: 2px; }
+  .cc-timeline .tl-desc { display: block; color: var(--cc-muted); font-size: 0.85rem; line-height: 1.6; margin-top: 2px; }
+
+  /* 机制图（inline SVG 容器） */
+  .cc-essay .cc-mech { margin: 1.8em 0; padding: 1.1em; border: 1px solid var(--cc-rule); border-radius: 10px; background: var(--cc-surface); }
+  .cc-essay .cc-mech svg { display: block; width: 100%; height: auto; }
+  .cc-essay .cc-mech .mech-cap { margin-top: 0.6em; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--cc-faint); text-align: center; }
   .cc-essay table {
     width: 100%;
     border-collapse: collapse;

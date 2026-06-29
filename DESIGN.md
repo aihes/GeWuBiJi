@@ -292,6 +292,8 @@ DESIGN.md（本文件）                           →  agent 写 UI 时必须�
 
 **PixiJS（知识图谱）：** 只在「研究模式」出现。可拖拽、缩放、聚焦 source/claim/person/timeline 节点，从节点打开证据抽屉。**不负责**主阅读区、正文、证据正文、模拟器正文、移动端主导航。client-only + lazy load，首屏不等待 canvas。
 
+**PixiJS 范围例外（agent 循环图）：** 特稿正文里**仅一个** PixiJS 互动图——Explore→Plan→Execute→Verify 循环（`/claude-code/essay` 第三章）。它是正文唯一例外，同样 client-only lazy load、卸载 destroy、尊重 `prefers-reduced-motion`。除此之外，PixiJS 仍只属于研究模式，不进入其它正文区域。
+
 **原理剖面（React + SVG + DOM）：** 7 层系统剖面图用 SVG 画连接线与流向，DOM 放标题/解释/按钮/证据入口，CSS 做高亮与展开。默认每层只显示一句话，点击展开「解决什么问题」，再深入展开机制/证据/案例。不用 PixiJS，不用复杂动画。
 
 **证据抽屉（React drawer + URL query）：** DOM 实现。先展示信号（证据等级 + 可信度 + 争议点），再展示详情（直接证据 / 归纳证据 / 本文解释 / 可争议点 / 继续阅读）。状态同步到 URL（`?claim=`、`?source=`），可分享、可刷新。
