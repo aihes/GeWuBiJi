@@ -80,6 +80,11 @@ evidenceNote: "本文所有引文均来自公开访谈逐字稿与官方材料�
 
 一个常见的误解是：Claude Code 厉害，是因为 Claude 这个模型聪明。但作者们反复在说，**模型只是大脑，给它搭的工作台才是让它进入工程现场的关键**。
 
+<figure class="cc-fig">
+  <img src="/claude-code/essay/harness.png" alt="Harness 概念示意：发光的模型核心连接到文件系统、shell、git、tests、sandbox 等工具节点" />
+  <figcaption>图 1 · Harness 是 agent 的「身体」：模型是大脑，工具节点是它能接触的真实工程系统（概念示意插画，非数据图）</figcaption>
+</figure>
+
 Boris 在 Pragmatic Engineer 访谈里给出了近乎定义式的表述：
 
 > "The way to think about it is the model is its own thing. You give it tools. You give it programs that it can run. You let it run programs. You let it write programs. But you don't make it a component of this larger system in this way." —— Boris，Pragmatic Engineer `[A]`
@@ -111,6 +116,11 @@ Thariq Shihipar 在 Agent SDK workshop 里更进一步，把这个问题提升�
 如果说 harness 给了 agent 身体，那么 **Plan Mode 给了人类一个把手**。
 
 这一章要回答的问题是：当一个 agent 已经能读你的代码、改你的文件、跑你的测试，你怎么还敢让它放手去做？
+
+<figure class="cc-fig">
+  <img src="/claude-code/essay/plan-mode.png" alt="Plan Mode 概念示意：模糊意图流动转化为结构化的、人类可审阅的计划清单" />
+  <figcaption>图 2 · Plan Mode 把模糊的意图，变成一份人类可读、可改、可否决的计划清单（概念示意插画，非数据图）</figcaption>
+</figure>
 
 Boris 在 AI Engineer talk 里给出的核心工作流只有一句话：
 
@@ -282,7 +292,14 @@ Fiona Fung（Anthropic 工程组织负责人）在 Lenny 播客里给出的，�
 
 他甚至用 Claude Code 的 `/loop` 功能，让 cron 定时跑一些自治任务——比如盯着他的 PR、修 CI、自动 rebase、处理 flaky test `[A]`。
 
-这已经不是"一个人用工具"，而是"**一个人指挥一支多 agent 团队**"。而这恰恰是 Claude Code 2026 年 6 月那篇官方博客《Building effective human-agent teams》的方向——从 single-player agent，延伸到多人类、多 agent 的 team workspace`[^human-agent-teams]`。Boris 对组织如何采用这套工具的建议，也指向同一个结论——**把 token 当成全公司的资源，而不只是工程师的**：
+这已经不是"一个人用工具"，而是"**一个人指挥一支多 agent 团队**"。
+
+<figure class="cc-fig">
+  <img src="/claude-code/essay/human-agent-team.png" alt="Human-agent team 概念示意：人类指挥者协调多个 agent 节点，外圈是验证与权限边界" />
+  <figcaption>图 3 · Human-agent team：一个人类指挥者协调多个 agent，外圈是验证与权限边界（概念示意插画，非数据图）</figcaption>
+</figure>
+
+而这恰恰是 Claude Code 2026 年 6 月那篇官方博客《Building effective human-agent teams》的方向——从 single-player agent，延伸到多人类、多 agent 的 team workspace`[^human-agent-teams]`。Boris 对组织如何采用这套工具的建议，也指向同一个结论——**把 token 当成全公司的资源，而不只是工程师的**：
 
 > "The most successful companies give everyone tokens, not just engineers, but also product managers, designers, data scientists." —— Boris，Scale AI `[A]`
 
@@ -337,6 +354,11 @@ Claude Code 真正在定义的，不是一个"更好的补全"，也不是"又�
 > **一个 coding agent 要真正进入工程现场，需要哪些系统条件？**
 
 答案就是这七章——一个能接触真实环境的身体（终端 + harness），一个让意图可被审查的界面（Plan Mode），一个把真实摩擦变成产品速度的组织方法（antfooding），一套把验证做成能力而非枷锁的可控性设计（sandbox + permission classifier），以及一个让人从执行者变成指挥者的协作模型（human-agent team）。
+
+<figure class="cc-fig">
+  <img src="/claude-code/essay/seven-layers.png" alt="七个系统条件向中心收束成一个核心判断的示意" />
+  <figcaption>图 4 · 七章 / 五个系统条件，最终都收束到同一个判断：一个 coding agent 要进入工程现场，需要哪些系统条件（概念示意插画，非数据图）</figcaption>
+</figure>
 
 ### 一个必须承认的边界
 

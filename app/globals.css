@@ -288,6 +288,24 @@
   .cc-essay section.footnotes li::marker { color: var(--cc-primary); font-family: 'JetBrains Mono', monospace; }
   .cc-essay section.footnotes a { color: var(--cc-primary); }
   .cc-essay a[data-footnote-backref] { text-decoration: none; }
+
+  /* 概念示意插画（gemini 生成，标注为非数据图） */
+  .cc-essay figure.cc-fig { margin: 1.8em 0; }
+  .cc-essay figure.cc-fig img {
+    display: block;
+    width: 100%;
+    border-radius: 10px;
+    border: 1px solid var(--cc-rule);
+    background: var(--cc-surface);
+  }
+  .cc-essay figure.cc-fig figcaption {
+    margin-top: 0.5em;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.6;
+    color: var(--cc-faint);
+    text-align: center;
+  }
   .cc-essay table {
     width: 100%;
     border-collapse: collapse;
