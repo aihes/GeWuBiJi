@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-06-29T14:18:19.695Z",
+  "pack": "claude-code-essay-pack.zip",
+  "for": "/claude-code/essay",
+  "contents": [
+    "README.md",
+    "claude-code-essay.md",
+    "evidence-index.md",
+    "sources.json",
+    "claims.json",
+    "timeline.json",
+    "graph.json",
+    "LICENSE-NOTES.md"
+  ],
+  "counts": {
+    "sourcesCited": 15,
+    "sourcesTotal": 21,
+    "claims": 12,
+    "chapters": 8
+  },
+  "excludes": [
+    "full interview audio",
+    "full transcripts",
+    "full copyrighted articles",
+    "paid or login-restricted materials"
+  ],
+  "sizeBytes": 29807,
+  "sizeKb": 29
+}

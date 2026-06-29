@@ -10,7 +10,8 @@
     "lint": "next lint",
     "design:lint": "npx -y @google/design.md lint DESIGN.md",
     "validate:claude-code": "node scripts/validate-claude-code-site-data.mjs",
-    "build:claude-code-pack": "node scripts/build-claude-code-download-pack.mjs"
+    "build:claude-code-pack": "node scripts/build-claude-code-download-pack.mjs",
+    "build:claude-code-essay-pack": "node scripts/build-claude-code-essay-pack.mjs"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

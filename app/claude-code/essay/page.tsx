@@ -42,6 +42,18 @@ async function loadEssay() {
   return { data: data as any, htmlString, sections }
 }
 
+function loadEssayPackManifest() {
+  try {
+    const manifestPath = path.join(process.cwd(), 'public/downloads/claude-code-essay-pack-manifest.json')
+    if (fs.existsSync(manifestPath)) {
+      return JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
+    }
+  } catch {
+    /* ignore */
+  }
+  return null
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const { data } = await loadEssay()
   return {
@@ -60,6 +72,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function EssayPage() {
   const { data, htmlString, sections } = await loadEssay()
+  const pack = loadEssayPackManifest()
 
   return (
     <div id="top" className="cc-site min-h-screen bg-[var(--cc-bg)] text-[var(--cc-muted)] selection:bg-[var(--cc-primary)]/30">
@@ -123,6 +136,44 @@ export default async function EssayPage() {
 
         <article className="cc-essay min-w-0 max-w-[760px]" dangerouslySetInnerHTML={{ __html: htmlString }} />
       </div>
+
+      {/* 证据素材包下载 */}
+      <section className="border-t border-white/10 bg-[var(--cc-surface)]/60">
+        <div className="mx-auto max-w-[1100px] px-6 py-16">
+          <div className="mx-auto max-w-[760px]">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[var(--cc-primary)]">Evidence Pack · 证据素材包</p>
+            <h2 className="mt-3 font-serif text-3xl font-semibold text-[var(--cc-text)]">把所有可引用的素材打包带走</h2>
+            <p className="mt-4 text-sm leading-7 text-[var(--cc-muted)]">
+              读完想复核或引用？这个压缩包把特稿用到的全部来源、观点和时间线整理成结构化文件——核心是 <code className="font-mono text-[var(--cc-primary)]">evidence-index.md</code>，按章节列出每条引用的人物、日期和公开链接，帮你理清每句话从哪来。
+            </p>
+
+            <ul className="mt-6 grid gap-2 text-sm leading-6 text-[var(--cc-muted)] sm:grid-cols-2">
+              <li className="flex gap-2"><span className="text-[var(--cc-primary)]">▸</span> evidence-index.md — 按章节追溯每条引用 + A/B/C 等级说明</li>
+              <li className="flex gap-2"><span className="text-[var(--cc-primary)]">▸</span> claude-code-essay.md — 特稿全文</li>
+              <li className="flex gap-2"><span className="text-[var(--cc-primary)]">▸</span> sources / claims / timeline / graph.json — 结构化数据</li>
+              <li className="flex gap-2"><span className="text-[var(--cc-primary)]">▸</span> README + LICENSE-NOTES — 用法与版权说明</li>
+            </ul>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href="/downloads/claude-code-essay-pack.zip"
+                download
+                className="rounded-[8px] bg-[var(--cc-primary)] px-6 py-3 font-mono text-sm font-semibold text-[var(--cc-bg)] transition hover:bg-[var(--cc-primary-hover)] active:translate-y-px"
+              >
+                下载证据素材包 ↓
+              </a>
+              <span className="font-mono text-xs uppercase tracking-wide text-[var(--cc-faint)]">
+                {pack ? `${pack.sizeKb} KB · zip` : 'zip'}
+                {pack?.counts ? ` · 含 ${pack.counts.sourcesCited}/${pack.counts.sourcesTotal} 条引用来源 · ${pack.counts.claims} 条观点` : ''}
+              </span>
+            </div>
+
+            <p className="mt-5 text-xs leading-6 text-[var(--cc-faint)]">
+              出于版权，包内不含访谈音频/字幕/全文原文——只给链接和元数据。引用原话请打开 evidence-index 里的原始链接复核，摘取短句并附来源。
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* 页脚 */}
       <footer className="border-t border-white/10">
