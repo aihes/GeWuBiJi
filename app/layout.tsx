@@ -5,11 +5,11 @@ import GoogleAnalytics from '@/components/GoogleAnalytics'
 
 export const metadata: Metadata = {
   title: {
-    default: '成长笔记 | AI贺贺',
-    template: '%s | 成长笔记',
+    default: '学习Java技术',
+    template: '%s | 学习Java技术',
   },
-  description: '聚沙成塔，滴水穿石。AI贺贺的个人笔记站，记录 AI 工具链、工程实践、产品观察和学习方法。',
-  keywords: ['AI贺贺', '成长笔记', 'AI', '工程实践', '产品观察', '学习方法'],
+  description: '聚沙成塔，滴水穿石。学习Java技术记录 AI 工具链、工程实践、产品观察和学习方法。',
+  keywords: ['AI贺贺', '学习Java技术', 'Java', 'AI', '工程实践', '产品观察', '学习方法'],
   authors: [{ name: 'AI贺贺' }],
   creator: 'AI贺贺',
   publisher: 'AI贺贺',
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'zh_CN',
     url: 'https://www.aihe.space',
-    title: '成长笔记 | AI贺贺',
-    description: '聚沙成塔，滴水穿石。AI贺贺的个人笔记站。',
-    siteName: '成长笔记',
+    title: '学习Java技术',
+    description: '聚沙成塔，滴水穿石。学习Java技术记录 AI 工具链、工程实践、产品观察和学习方法。',
+    siteName: '学习Java技术',
   },
   twitter: {
     card: 'summary_large_image',
-    title: '成长笔记 | AI贺贺',
-    description: '聚沙成塔，滴水穿石。AI贺贺的个人笔记站。',
+    title: '学习Java技术',
+    description: '聚沙成塔，滴水穿石。学习Java技术记录 AI 工具链、工程实践、产品观察和学习方法。',
   },
   robots: {
     index: true,
@@ -63,10 +63,10 @@ export default function RootLayout({
         <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/88 backdrop-blur-xl">
           <nav className="container-prose flex min-h-16 items-center justify-between gap-3 py-3">
             <Link href="/" className="flex min-w-0 items-center gap-3 text-ink hover:text-primary-700">
-              <span className="brand-mark h-8 w-8 shrink-0 text-xs sm:h-9 sm:w-9 sm:text-sm">长</span>
+              <span className="brand-mark h-8 w-8 shrink-0 text-xs sm:h-9 sm:w-9 sm:text-sm">学</span>
               <span className="min-w-0">
-                <span className="block truncate font-serif text-base font-semibold leading-none sm:text-lg">成长笔记</span>
-                <span className="mt-1 hidden truncate font-mono text-[11px] text-ink/52 sm:block">AI Hehe Growth Notes</span>
+                <span className="block truncate font-serif text-base font-semibold leading-none sm:text-lg">学习Java技术</span>
+                <span className="mt-1 hidden truncate font-mono text-[11px] text-ink/52 sm:block">AI Hehe Java Notes</span>
               </span>
             </Link>
 
@@ -89,8 +89,8 @@ export default function RootLayout({
             <div className="grid gap-8 md:grid-cols-[1.2fr_0.8fr] md:items-end">
               <div>
                 <div className="flex items-center gap-3">
-                  <span className="brand-mark h-8 w-8 text-xs">长</span>
-                  <h2 className="font-serif text-xl font-semibold">成长笔记</h2>
+                  <span className="brand-mark h-8 w-8 text-xs">学</span>
+                  <h2 className="font-serif text-xl font-semibold">学习Java技术</h2>
                 </div>
                 <p className="mt-4 max-w-xl text-sm leading-7 text-ink/62">
                   聚沙成塔，滴水穿石。把问题、证据、误判和下一步写在同一个地方。
@@ -112,7 +112,12 @@ export default function RootLayout({
 
             <div className="mt-8 flex flex-col gap-2 border-t border-ink/10 pt-6 font-mono text-xs text-ink/48 sm:flex-row sm:items-center sm:justify-between">
               <span>© 2026 AI贺贺</span>
-              <span>aihe.space</span>
+              <div className="flex flex-wrap gap-x-4 gap-y-2 sm:justify-end">
+                <span>aihe.space</span>
+                <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" className="hover:text-primary-700">
+                  浙ICP备2022015559号-1
+                </a>
+              </div>
             </div>
           </div>
         </footer>

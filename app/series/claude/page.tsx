@@ -4,7 +4,7 @@ import { formatDate, getSeriesGroups, getSeriesPosts } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: 'Claude 系列',
-  description: '成长笔记里的 Claude 系列目录：Claude Code、Memory、MCP、Skills、Agent Teams 与自动化工作流。',
+  description: '学习Java技术里的 Claude 系列目录：Claude Code、Memory、MCP、Skills、Agent Teams 与自动化工作流。',
   keywords: ['Claude', 'Claude Code', 'AI 工具', 'MCP', 'Skills', 'Agent'],
 }
 

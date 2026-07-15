@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     title: 'Claude Code 的一切',
     description: '从终端里的 coding agent，到 AI-native engineering 的操作系统。',
     url: 'https://www.aihe.space/claude-code',
-    siteName: '成长笔记',
+    siteName: '学习Java技术',
     locale: 'zh_CN',
     type: 'article',
   },

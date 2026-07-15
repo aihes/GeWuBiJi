@@ -10,9 +10,9 @@ export default function HomePage() {
     <div className="container-prose pb-20 pt-10 md:pt-16">
       <section className="grid gap-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(320px,0.88fr)] lg:items-start">
         <div className="fade-in-up">
-          <p className="eyebrow">AI Hehe / Growth Notes</p>
+          <p className="eyebrow">AI Hehe / Java Notes</p>
           <h1 className="mt-5 max-w-3xl break-words text-5xl font-semibold leading-[1.04] text-ink md:text-7xl">
-            成长笔记
+            学习Java技术
           </h1>
           <p className="mt-7 max-w-2xl break-words text-lg leading-8 text-ink/68 md:text-xl md:leading-9">
             聚沙成塔，滴水穿石。这里记录 AI 工具链、工程实践、产品观察和学习方法。

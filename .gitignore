@@ -46,3 +46,4 @@ Thumbs.db
 
 # dev screenshot artifacts
 /log/
+/outputs/

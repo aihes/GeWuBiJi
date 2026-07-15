@@ -3,7 +3,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = {
   title: '关于',
-  description: '关于 AI贺贺和成长笔记：写什么，为什么写，以及如何联系。',
+  description: '关于 AI贺贺和学习Java技术：写什么，为什么写，以及如何联系。',
 }
 
 const principles = [
@@ -39,7 +39,7 @@ export default function AboutPage() {
           <h1 className="mt-4 max-w-3xl break-words font-serif text-5xl font-semibold leading-tight text-ink md:text-6xl">
             我是 AI贺贺。
             <br />
-            这里是我的成长笔记。
+            这里是学习Java技术。
           </h1>
         </div>
 

@@ -4,7 +4,7 @@ import { getSortedPostsData, formatDate } from '@/lib/posts'
 
 export const metadata: Metadata = {
   title: '文章归档',
-  description: '按时间顺序浏览成长笔记的全部文章。',
+  description: '按时间顺序浏览学习Java技术的全部文章。',
 }
 
 export default function ArchivePage() {
